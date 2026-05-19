@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Classes | Forum Fitness Club — Bayonne, NJ</title>
+<link rel="stylesheet" href="style.css">
+<style>
+.page-hero { position:relative;padding:7rem 0 4rem;background:var(--dark);overflow:hidden; }
+.page-hero-bg { position:absolute;inset:0;background:url('images/virtual-studio.jpg') center/cover no-repeat;filter:brightness(0.15); }
+.page-hero-inner { position:relative;z-index:1;max-width:1280px;margin:0 auto;padding:0 2.5rem; }
+.page-hero h1 { font-family:var(--fh);font-size:clamp(3rem,7vw,6rem);font-weight:900;text-transform:uppercase;line-height:1;margin:0.5rem 0 1rem; }
+.page-hero h1 span { color:var(--accent); }
+.page-hero p { font-size:1.05rem;color:rgba(255,255,255,0.6);max-width:560px;line-height:1.75; }
+
+/* CLASS CATEGORIES */
+.class-cats { padding:4rem 0;background:var(--black); }
+.class-cats-inner { max-width:1280px;margin:0 auto;padding:0 2.5rem; }
+.cats-filter { display:flex;gap:0.75rem;flex-wrap:wrap;margin-bottom:3rem; }
+.cat-btn {
+  padding:0.5rem 1.3rem;border:1px solid var(--border);border-radius:3px;
+  background:transparent;color:var(--muted);font-size:0.78rem;font-weight:700;
+  letter-spacing:0.1em;text-transform:uppercase;cursor:pointer;transition:all 0.2s;
+}
+.cat-btn:hover,.cat-btn.active { background:var(--accent);border-color:var(--accent);color:#fff; }
+
+.classes-grid { display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem; }
+.class-card {
+  background:var(--card);border:1px solid var(--border);border-radius:5px;
+  overflow:hidden;transition:transform 0.2s,border-color 0.2s;
+}
+.class-card:hover { transform:translateY(-3px);border-color:rgba(255,255,255,0.2); }
+.class-img { position:relative;height:200px;overflow:hidden; }
+.class-img img { width:100%;height:100%;object-fit:cover;transition:transform 0.4s; }
+.class-card:hover .class-img img { transform:scale(1.05); }
+.class-img-overlay {
+  position:absolute;inset:0;
+  background:linear-gradient(to top,rgba(8,8,8,0.85) 0%,transparent 60%);
+}
+.class-tag {
+  position:absolute;top:1rem;left:1rem;
+  background:var(--accent);color:#fff;
+  font-size:0.65rem;font-weight:800;letter-spacing:0.12em;text-transform:uppercase;
+  padding:3px 10px;border-radius:2px;
+}
+.class-tag.virtual { background:#1e40af; }
+.class-tag.on-demand { background:#065f46; }
+.class-body { padding:1.5rem; }
+.class-name { font-family:var(--fh);font-size:1.5rem;font-weight:900;text-transform:uppercase; }
+.class-meta { display:flex;gap:1.2rem;margin:0.5rem 0 1rem;flex-wrap:wrap; }
+.class-meta span { font-size:0.75rem;color:var(--muted);display:flex;align-items:center;gap:4px; }
+.class-desc { font-size:0.85rem;color:rgba(255,255,255,0.6);line-height:1.7; }
+.class-intensity {
+  display:flex;gap:3px;margin-top:1rem;align-items:center;
+}
+.class-intensity span { font-size:0.7rem;color:var(--muted);margin-right:4px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase; }
+.intensity-dot { width:8px;height:8px;border-radius:50%;background:var(--border); }
+.intensity-dot.filled { background:var(--accent); }
+
+/* SCHEDULE TABLE */
+.schedule-section { padding:5rem 0;background:var(--dark); }
+.schedule-inner { max-width:1280px;margin:0 auto;padding:0 2.5rem; }
+.schedule-tabs { display:flex;gap:0;margin-top:2.5rem;overflow-x:auto;border-bottom:1px solid var(--border); }
+.sched-tab {
+  padding:0.9rem 1.6rem;background:none;border:none;color:var(--muted);
+  font-size:0.8rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;
+  cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-1px;white-space:nowrap;
+  transition:all 0.2s;
+}
+.sched-tab:hover { color:var(--white); }
+.sched-tab.active { color:var(--accent);border-bottom-color:var(--accent); }
+.sched-day { display:none;margin-top:2rem; }
+.sched-day.show { display:block; }
+.sched-row {
+  display:grid;grid-template-columns:90px 1fr 120px 100px 80px;
+  gap:1rem;align-items:center;
+  padding:1rem 1.5rem;border-bottom:1px solid rgba(255,255,255,0.04);
+  transition:background 0.15s;
+}
+.sched-row:hover { background:rgba(255,255,255,0.025); }
+.sched-row.header {
+  font-size:0.7rem;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;
+  color:var(--muted);border-bottom:1px solid var(--border);padding-bottom:0.75rem;
+}
+.sched-time { font-family:var(--fh);font-size:1rem;font-weight:700;color:var(--accent); }
+.sched-class { font-weight:700;font-size:0.95rem; }
+.sched-instructor { font-size:0.85rem;color:var(--muted); }
+.sched-duration { font-size:0.82rem;color:var(--muted); }
+.sched-badge {
+  display:inline-block;font-size:0.62rem;font-weight:800;letter-spacing:0.1em;
+  text-transform:uppercase;padding:3px 8px;border-radius:2px;
+}
+.sched-badge.live { background:rgba(214,58,31,0.15);color:var(--accent); }
+.sched-badge.virtual { background:rgba(30,64,175,0.2);color:#60a5fa; }
+
+/* LES MILLS SECTION */
+.lm-section { padding:5rem 0;background:var(--black); }
+.lm-inner { max-width:1280px;margin:0 auto;padding:0 2.5rem; }
+.lm-grid { display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center;margin-top:3rem; }
+.lm-image { border-radius:5px;overflow:hidden; }
+.lm-image img { width:100%;height:400px;object-fit:cover; }
+.lm-programs { display:flex;flex-direction:column;gap:1rem; }
+.lm-prog {
+  background:var(--card);border:1px solid var(--border);border-radius:4px;
+  padding:1.2rem;display:flex;align-items:center;gap:1rem;
+  transition:border-color 0.2s;cursor:pointer;
+}
+.lm-prog:hover { border-color:var(--accent); }
+.lm-prog-color { width:4px;height:44px;border-radius:2px;flex-shrink:0; }
+.lm-prog h4 { font-family:var(--fh);font-size:1.1rem;font-weight:800;text-transform:uppercase; }
+.lm-prog p { font-size:0.8rem;color:var(--muted);margin-top:2px; }
+
+@media(max-width:900px){ .classes-grid{grid-template-columns:1fr 1fr;} .lm-grid{grid-template-columns:1fr;} }
+@media(max-width:600px){ .classes-grid{grid-template-columns:1fr;} .sched-row{grid-template-columns:80px 1fr 80px;} .sched-row .sched-instructor,.sched-row .sched-duration{display:none;} }
+</style>
+</head>
+<body>
+
+<nav class="navbar">
+  <div class="navbar-inner">
+    <a href="index.html" class="nav-logo">
+      <img src="images/logo.png" alt="Forum Fitness" onerror="this.outerHTML='<span style=\'font-family:var(--fh);font-size:1.3rem;font-weight:900\'>FORUM<span style=\'color:var(--accent)\'>.</span>FITNESS</span>'">
+    </a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="memberships.html">Memberships</a></li>
+      <li><a href="classes.html" class="active">Classes</a></li>
+      <li><a href="index.html#amenities">Amenities</a></li>
+      <li><a href="index.html#contact">Contact</a></li>
+    </ul>
+    <div class="nav-right">
+      <a href="cart.html" class="cart-link">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>
+        Cart <span class="cart-badge" style="display:none">0</span>
+      </a>
+      <a href="https://form.jotform.com/forumfitness/be-our-guest" target="_blank" class="btn-nav-primary">Free Guest Pass</a>
+    </div>
+    <button class="hamburger"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+<div class="mobile-nav">
+  <a href="index.html">Home</a><a href="memberships.html">Memberships</a>
+  <a href="classes.html">Classes</a><a href="index.html#contact">Contact</a>
+  <a href="cart.html" class="btn-nav-primary">View Cart</a>
+</div>
+
+<main class="page-wrap">
+
+  <section class="page-hero">
+    <div class="page-hero-bg"></div>
+    <div class="page-hero-inner">
+      <p class="section-label">150+ Weekly Classes</p>
+      <h1>Move. Sweat. <span>Transform.</span></h1>
+      <p>Live instructor-led classes, LES MILLS virtual programming, and on-demand workouts — all under one roof in Bayonne, NJ.</p>
+    </div>
+  </section>
+
+  <div class="marquee-bar">
+    <div class="marquee-inner">
+      <span class="marquee-item">Cycling</span><span class="marquee-sep">✦</span>
+      <span class="marquee-item">BODYPUMP</span><span class="marquee-sep">✦</span>
+      <span class="marquee-item">BODYCOMBAT</span><span class="marquee-sep">✦</span>
+      <span class="marquee-item">Zumba</span><span class="marquee-sep">✦</span>
+      <span class="marquee-item">Yoga</span><span class="marquee-sep">✦</span>
+      <span class="marquee-item">Barre</span><span class="marquee-sep">✦</span>
+      <span class="marquee-item">HIIT</span><span class="marquee-sep">✦</span>
+      <span class="marquee-item">Pilates</span><span class="marquee-sep">✦</span>
+      <span class="marquee-item">BODYBALANCE</span><span class="marquee-sep">✦</span>
+      <span class="marquee-item">LES MILLS SPRINT</span><span class="marquee-sep">✦</span>
+      <span class="marquee-item">Cycling</span><span class="marquee-sep">✦</span>
+      <span class="marquee-item">BODYPUMP</span><span class="marquee-sep">✦</span>
+      <span class="marquee-item">BODYCOMBAT</span><span class="marquee-sep">✦</span>
+      <span class="marquee-item">Zumba</span><span class="marquee-sep">✦</span>
+      <span class="marquee-item">Yoga</span><span class="marquee-sep">✦</span>
+      <span class="marquee-item">Barre</span><span class="marquee-sep">✦</span>
+      <span class="marquee-item">HIIT</span><span class="marquee-sep">✦</span>
+      <span class="marquee-item">Pilates</span><span class="marquee-sep">✦</span>
+    </div>
+  </div>
+
+  <!-- CLASSES GRID -->
+  <section class="class-cats">
+    <div class="class-cats-inner">
+      <p class="section-label">All Programs</p>
+      <h2 class="section-title">Our <span class="accent">Classes</span></h2>
+      <div class="cats-filter" style="margin-top:1.5rem">
+        <button class="cat-btn active" onclick="filterCats('all',this)">All Classes</button>
+        <button class="cat-btn" onclick="filterCats('live',this)">Live</button>
+        <button class="cat-btn" onclick="filterCats('virtual',this)">Virtual</button>
+        <button class="cat-btn" onclick="filterCats('strength',this)">Strength</button>
+        <button class="cat-btn" onclick="filterCats('cardio',this)">Cardio</button>
+        <button class="cat-btn" onclick="filterCats('mind-body',this)">Mind &amp; Body</button>
+        <button class="cat-btn" onclick="filterCats('dance',this)">Dance</button>
+      </div>
+      <div class="classes-grid" id="classes-grid">
+
+        <div class="class-card fade-up" data-cat="live cardio">
+          <div class="class-img">
+            <img src="images/virtual-studio.jpg" alt="Cycling">
+            <div class="class-img-overlay"></div>
+            <span class="class-tag">Live</span>
+          </div>
+          <div class="class-body">
+            <div class="class-name">Indoor Cycling</div>
+            <div class="class-meta">
+              <span>🕐 45 min</span>
+              <span>🔥 600+ cal</span>
+              <span>👥 All levels</span>
+            </div>
+            <div class="class-desc">High-energy bike rides set to powerful music. Climb hills, sprint flats, and conquer intervals in our dedicated cycling studio. A true full-body cardio burn.</div>
+            <div class="class-intensity">
+              <span>Intensity</span>
+              <div class="intensity-dot filled"></div>
+              <div class="intensity-dot filled"></div>
+              <div class="intensity-dot filled"></div>
+              <div class="intensity-dot filled"></div>
+              <div class="intensity-dot"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="class-card fade-up" data-cat="live strength">
+          <div class="class-img">
+            <img src="images/gym-floor.jpg" alt="BODYPUMP">
+            <div class="class-img-overlay"></div>
+            <span class="class-tag">Live</span>
+          </div>
+          <div class="class-body">
+            <div class="class-name">BODYPUMP™</div>
+            <div class="class-meta">
+              <span>🕐 55 min</span>
+              <span>🔥 540 cal</span>
+              <span>👥 All levels</span>
+            </div>
+            <div class="class-desc">The original barbell class. Challenge all your major muscle groups with the best weight room moves set to motivating music. Up to 800 reps. Real results fast.</div>
+            <div class="class-intensity">
+              <span>Intensity</span>
+              <div class="intensity-dot filled"></div>
+              <div class="intensity-dot filled"></div>
+              <div class="intensity-dot filled"></div>
+              <div class="intensity-dot"></div>
+              <div class="intensity-dot"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="class-card fade-up" data-cat="live cardio">
+          <div class="class-img">
+            <img src="images/hero-bg.jpg" alt="BODYCOMBAT">
+            <div class="class-img-overlay"></div>
+            <span class="class-tag">Live</span>
+          </div>
+          <div class="class-body">
+            <div class="class-name">BODYCOMBAT™</div>
+            <div class="class-meta">
+              <span>🕐 55 min</span>
+              <span>🔥 740 cal</span>
+              <span>👥 All levels</span>
+            </div>
+            <div class="class-desc">Unleash your inner warrior with this fiercely energetic martial arts-inspired workout. Punch, kick, and strike your way to peak fitness. No equipment needed — just attitude.</div>
+            <div class="class-intensity">
+              <span>Intensity</span>
+              <div class="intensity-dot filled"></div>
+              <div class="intensity-dot filled"></div>
+              <div class="intensity-dot filled"></div>
+              <div class="intensity-dot filled"></div>
+              <div class="intensity-dot filled"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="class-card fade-up" data-cat="live dance">
+          <div class="class-img">
+            <img src="images/group-fitness.jpg" alt="Zumba">
+            <div class="class-img-overlay"></div>
+            <span class="class-tag">Live</span>
+          </div>
+          <div class="class-body">
+            <div class="class-name">Zumba®</div>
+            <div class="class-meta">
+              <span>🕐 60 min</span>
+              <span>🔥 500 cal</span>
+              <span>👥 All levels</span>
+            </div>
+            <div class="class-desc">The dance fitness party. Latin-inspired rhythms, easy-to-follow moves, and non-stop fun. Ditch the workout, join the party. Our most popular class by attendance.</div>
+            <div class="class-intensity">
+              <span>Intensity</span>
+              <div class="intensity-dot filled"></div>
+              <div class="intensity-dot filled"></div>
+              <div class="intensity-dot filled"></div>
+              <div class="intensity-dot"></div>
+              <div class="intensity-dot"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="class-card fade-up" data-cat="live mind-body">
+          <div class="class-img">
+            <img src="images/cycling-studio.jpg" alt="Yoga">
+            <div class="class-img-overlay"></div>
+            <span class="class-tag">Live</span>
+          </div>
+          <div class="class-body">
+            <div class="class-name">Yoga</div>
+            <div class="class-meta">
+              <span>🕐 60 min</span>
+              <span>🔥 280 cal</span>
+              <span>👥 All levels</span>
+            </div>
+            <div class="class-desc">Connect mind, body, and breath with our expert-led yoga classes. From gentle flow to dynamic Vinyasa, build flexibility, core strength, and inner calm.</div>
+            <div class="class-intensity">
+              <span>Intensity</span>
+              <div class="intensity-dot filled"></div>
+              <div class="intensity-dot filled"></div>
+              <div class="intensity-dot"></div>
+              <div class="intensity-dot"></div>
+              <div class="intensity-dot"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="class-card fade-up" data-cat="live cardio strength">
+          <div class="class-img">
+            <img src="images/hero-bg.jpg" alt="HIIT">
+            <div class="class-img-overlay"></div>
+            <span class="class-tag">Live</span>
+          </div>
+          <div class="class-body">
+            <div class="class-name">HIIT</div>
+            <div class="class-meta">
+              <span>🕐 45 min</span>
+              <span>🔥 620 cal</span>
+              <span>👥 Intermediate+</span>
+            </div>
+            <div class="class-desc">High-Intensity Interval Training that supercharges your metabolism. Alternating work and rest periods using bodyweight, dumbbells, and cardio equipment for maximum results.</div>
+            <div class="class-intensity">
+              <span>Intensity</span>
+              <div class="intensity-dot filled"></div>
+              <div class="intensity-dot filled"></div>
+              <div class="intensity-dot filled"></div>
+              <div class="intensity-dot filled"></div>
+              <div class="intensity-dot filled"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="class-card fade-up" data-cat="virtual strength">
+          <div class="class-img">
+            <img src="images/virtual-studio.jpg" alt="Virtual BODYPUMP">
+            <div class="class-img-overlay"></div>
+            <span class="class-tag virtual">Virtual</span>
+          </div>
+          <div class="class-body">
+            <div class="class-name">Virtual BODYPUMP™</div>
+            <div class="class-meta">
+              <span>🕐 30 / 55 min</span>
+              <span>🔥 540 cal</span>
+              <span>👥 All levels</span>
+            </div>
+            <div class="class-desc">The same world-class BODYPUMP experience with LES MILLS virtual instructors projected in our state-of-the-art virtual studio. Available every 30 minutes throughout the day.</div>
+            <div class="class-intensity">
+              <span>Intensity</span>
+              <div class="intensity-dot filled"></div>
+              <div class="intensity-dot filled"></div>
+              <div class="intensity-dot filled"></div>
+              <div class="intensity-dot"></div>
+              <div class="intensity-dot"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="class-card fade-up" data-cat="live mind-body">
+          <div class="class-img">
+            <img src="images/cycling-studio.jpg" alt="Barre">
+            <div class="class-img-overlay"></div>
+            <span class="class-tag">Live</span>
+          </div>
+          <div class="class-body">
+            <div class="class-name">Barre</div>
+            <div class="class-meta">
+              <span>🕐 50 min</span>
+              <span>🔥 350 cal</span>
+              <span>👥 All levels</span>
+            </div>
+            <div class="class-desc">Ballet-inspired toning using the barre, mat, and light weights. Sculpt and strengthen every muscle group with tiny, isometric movements that create long, lean lines.</div>
+            <div class="class-intensity">
+              <span>Intensity</span>
+              <div class="intensity-dot filled"></div>
+              <div class="intensity-dot filled"></div>
+              <div class="intensity-dot filled"></div>
+              <div class="intensity-dot"></div>
+              <div class="intensity-dot"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="class-card fade-up" data-cat="virtual mind-body">
+          <div class="class-img">
+            <img src="images/group-fitness.jpg" alt="BODYBALANCE">
+            <div class="class-img-overlay"></div>
+            <span class="class-tag virtual">Virtual</span>
+          </div>
+          <div class="class-body">
+            <div class="class-name">BODYBALANCE™</div>
+            <div class="class-meta">
+              <span>🕐 55 min</span>
+              <span>🔥 300 cal</span>
+              <span>👥 All levels</span>
+            </div>
+            <div class="class-desc">Yoga, Tai Chi, and Pilates fused into one calming yet challenging class. Improve flexibility, core strength, and mental focus. The perfect complement to high-intensity training.</div>
+            <div class="class-intensity">
+              <span>Intensity</span>
+              <div class="intensity-dot filled"></div>
+              <div class="intensity-dot filled"></div>
+              <div class="intensity-dot"></div>
+              <div class="intensity-dot"></div>
+              <div class="intensity-dot"></div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- SCHEDULE -->
+  <section class="schedule-section">
+    <div class="schedule-inner">
+      <p class="section-label">This Week</p>
+      <h2 class="section-title">Class <span class="accent">Schedule</span></h2>
+      <div class="schedule-tabs">
+        <button class="sched-tab active" onclick="showDay('mon',this)">Monday</button>
+        <button class="sched-tab" onclick="showDay('tue',this)">Tuesday</button>
+        <button class="sched-tab" onclick="showDay('wed',this)">Wednesday</button>
+        <button class="sched-tab" onclick="showDay('thu',this)">Thursday</button>
+        <button class="sched-tab" onclick="showDay('fri',this)">Friday</button>
+        <button class="sched-tab" onclick="showDay('sat',this)">Saturday</button>
+        <button class="sched-tab" onclick="showDay('sun',this)">Sunday</button>
+      </div>
+      <div id="sched-mon" class="sched-day show">
+        <div class="sched-row header"><span>Time</span><span>Class</span><span>Instructor</span><span>Duration</span><span>Type</span></div>
+        <div class="sched-row"><span class="sched-time">5:30 AM</span><span class="sched-class">Morning HIIT</span><span class="sched-instructor">Marcus T.</span><span class="sched-duration">45 min</span><span><span class="sched-badge live">Live</span></span></div>
+        <div class="sched-row"><span class="sched-time">7:00 AM</span><span class="sched-class">BODYPUMP™</span><span class="sched-instructor">Sarah M.</span><span class="sched-duration">55 min</span><span><span class="sched-badge live">Live</span></span></div>
+        <div class="sched-row"><span class="sched-time">9:00 AM</span><span class="sched-class">Yoga Flow</span><span class="sched-instructor">Diane R.</span><span class="sched-duration">60 min</span><span><span class="sched-badge live">Live</span></span></div>
+        <div class="sched-row"><span class="sched-time">10:30 AM</span><span class="sched-class">Virtual BODYCOMBAT™</span><span class="sched-instructor">LES MILLS Virtual</span><span class="sched-duration">55 min</span><span><span class="sched-badge virtual">Virtual</span></span></div>
+        <div class="sched-row"><span class="sched-time">12:00 PM</span><span class="sched-class">Indoor Cycling</span><span class="sched-instructor">Kevin L.</span><span class="sched-duration">45 min</span><span><span class="sched-badge live">Live</span></span></div>
+        <div class="sched-row"><span class="sched-time">5:30 PM</span><span class="sched-class">Zumba®</span><span class="sched-instructor">Maria C.</span><span class="sched-duration">60 min</span><span><span class="sched-badge live">Live</span></span></div>
+        <div class="sched-row"><span class="sched-time">6:45 PM</span><span class="sched-class">BODYCOMBAT™</span><span class="sched-instructor">Marcus T.</span><span class="sched-duration">55 min</span><span><span class="sched-badge live">Live</span></span></div>
+        <div class="sched-row"><span class="sched-time">8:00 PM</span><span class="sched-class">Virtual BODYBALANCE™</span><span class="sched-instructor">LES MILLS Virtual</span><span class="sched-duration">55 min</span><span><span class="sched-badge virtual">Virtual</span></span></div>
+      </div>
+      <div id="sched-tue" class="sched-day">
+        <div class="sched-row header"><span>Time</span><span>Class</span><span>Instructor</span><span>Duration</span><span>Type</span></div>
+        <div class="sched-row"><span class="sched-time">6:00 AM</span><span class="sched-class">Barre</span><span class="sched-instructor">Amanda S.</span><span class="sched-duration">50 min</span><span><span class="sched-badge live">Live</span></span></div>
+        <div class="sched-row"><span class="sched-time">9:30 AM</span><span class="sched-class">Virtual BODYPUMP™</span><span class="sched-instructor">LES MILLS Virtual</span><span class="sched-duration">55 min</span><span><span class="sched-badge virtual">Virtual</span></span></div>
+        <div class="sched-row"><span class="sched-time">11:00 AM</span><span class="sched-class">Zumba®</span><span class="sched-instructor">Maria C.</span><span class="sched-duration">60 min</span><span><span class="sched-badge live">Live</span></span></div>
+        <div class="sched-row"><span class="sched-time">12:15 PM</span><span class="sched-class">Indoor Cycling</span><span class="sched-instructor">Kevin L.</span><span class="sched-duration">45 min</span><span><span class="sched-badge live">Live</span></span></div>
+        <div class="sched-row"><span class="sched-time">5:30 PM</span><span class="sched-class">BODYPUMP™</span><span class="sched-instructor">Sarah M.</span><span class="sched-duration">55 min</span><span><span class="sched-badge live">Live</span></span></div>
+        <div class="sched-row"><span class="sched-time">7:00 PM</span><span class="sched-class">HIIT</span><span class="sched-instructor">Marcus T.</span><span class="sched-duration">45 min</span><span><span class="sched-badge live">Live</span></span></div>
+      </div>
+      <div id="sched-wed" class="sched-day">
+        <div class="sched-row header"><span>Time</span><span>Class</span><span>Instructor</span><span>Duration</span><span>Type</span></div>
+        <div class="sched-row"><span class="sched-time">5:30 AM</span><span class="sched-class">Indoor Cycling</span><span class="sched-instructor">Kevin L.</span><span class="sched-duration">45 min</span><span><span class="sched-badge live">Live</span></span></div>
+        <div class="sched-row"><span class="sched-time">7:00 AM</span><span class="sched-class">Yoga Flow</span><span class="sched-instructor">Diane R.</span><span class="sched-duration">60 min</span><span><span class="sched-badge live">Live</span></span></div>
+        <div class="sched-row"><span class="sched-time">10:00 AM</span><span class="sched-class">BODYCOMBAT™</span><span class="sched-instructor">Marcus T.</span><span class="sched-duration">55 min</span><span><span class="sched-badge live">Live</span></span></div>
+        <div class="sched-row"><span class="sched-time">12:00 PM</span><span class="sched-class">Virtual BODYPUMP™</span><span class="sched-instructor">LES MILLS Virtual</span><span class="sched-duration">30 min</span><span><span class="sched-badge virtual">Virtual</span></span></div>
+        <div class="sched-row"><span class="sched-time">5:30 PM</span><span class="sched-class">Zumba®</span><span class="sched-instructor">Maria C.</span><span class="sched-duration">60 min</span><span><span class="sched-badge live">Live</span></span></div>
+        <div class="sched-row"><span class="sched-time">6:45 PM</span><span class="sched-class">Barre</span><span class="sched-instructor">Amanda S.</span><span class="sched-duration">50 min</span><span><span class="sched-badge live">Live</span></span></div>
+      </div>
+      <div id="sched-thu" class="sched-day">
+        <div class="sched-row header"><span>Time</span><span>Class</span><span>Instructor</span><span>Duration</span><span>Type</span></div>
+        <div class="sched-row"><span class="sched-time">6:00 AM</span><span class="sched-class">BODYPUMP™</span><span class="sched-instructor">Sarah M.</span><span class="sched-duration">55 min</span><span><span class="sched-badge live">Live</span></span></div>
+        <div class="sched-row"><span class="sched-time">9:00 AM</span><span class="sched-class">Virtual BODYBALANCE™</span><span class="sched-instructor">LES MILLS Virtual</span><span class="sched-duration">55 min</span><span><span class="sched-badge virtual">Virtual</span></span></div>
+        <div class="sched-row"><span class="sched-time">10:30 AM</span><span class="sched-class">Zumba®</span><span class="sched-instructor">Maria C.</span><span class="sched-duration">60 min</span><span><span class="sched-badge live">Live</span></span></div>
+        <div class="sched-row"><span class="sched-time">12:00 PM</span><span class="sched-class">Indoor Cycling</span><span class="sched-instructor">Kevin L.</span><span class="sched-duration">45 min</span><span><span class="sched-badge live">Live</span></span></div>
+        <div class="sched-row"><span class="sched-time">5:30 PM</span><span class="sched-class">HIIT</span><span class="sched-instructor">Marcus T.</span><span class="sched-duration">45 min</span><span><span class="sched-badge live">Live</span></span></div>
+        <div class="sched-row"><span class="sched-time">7:00 PM</span><span class="sched-class">Yoga Flow</span><span class="sched-instructor">Diane R.</span><span class="sched-duration">60 min</span><span><span class="sched-badge live">Live</span></span></div>
+      </div>
+      <div id="sched-fri" class="sched-day">
+        <div class="sched-row header"><span>Time</span><span>Class</span><span>Instructor</span><span>Duration</span><span>Type</span></div>
+        <div class="sched-row"><span class="sched-time">5:30 AM</span><span class="sched-class">Morning HIIT</span><span class="sched-instructor">Marcus T.</span><span class="sched-duration">45 min</span><span><span class="sched-badge live">Live</span></span></div>
+        <div class="sched-row"><span class="sched-time">7:00 AM</span><span class="sched-class">Indoor Cycling</span><span class="sched-instructor">Kevin L.</span><span class="sched-duration">45 min</span><span><span class="sched-badge live">Live</span></span></div>
+        <div class="sched-row"><span class="sched-time">9:30 AM</span><span class="sched-class">BODYPUMP™</span><span class="sched-instructor">Sarah M.</span><span class="sched-duration">55 min</span><span><span class="sched-badge live">Live</span></span></div>
+        <div class="sched-row"><span class="sched-time">11:00 AM</span><span class="sched-class">Barre</span><span class="sched-instructor">Amanda S.</span><span class="sched-duration">50 min</span><span><span class="sched-badge live">Live</span></span></div>
+        <div class="sched-row"><span class="sched-time">5:30 PM</span><span class="sched-class">BODYCOMBAT™</span><span class="sched-instructor">Marcus T.</span><span class="sched-duration">55 min</span><span><span class="sched-badge live">Live</span></span></div>
+        <div class="sched-row"><span class="sched-time">7:00 PM</span><span class="sched-class">Zumba®</span><span class="sched-instructor">Maria C.</span><span class="sched-duration">60 min</span><span><span class="sched-badge live">Live</span></span></div>
+      </div>
+      <div id="sched-sat" class="sched-day">
+        <div class="sched-row header"><span>Time</span><span>Class</span><span>Instructor</span><span>Duration</span><span>Type</span></div>
+        <div class="sched-row"><span class="sched-time">7:00 AM</span><span class="sched-class">Indoor Cycling</span><span class="sched-instructor">Kevin L.</span><span class="sched-duration">45 min</span><span><span class="sched-badge live">Live</span></span></div>
+        <div class="sched-row"><span class="sched-time">8:30 AM</span><span class="sched-class">BODYPUMP™</span><span class="sched-instructor">Sarah M.</span><span class="sched-duration">55 min</span><span><span class="sched-badge live">Live</span></span></div>
+        <div class="sched-row"><span class="sched-time">10:00 AM</span><span class="sched-class">Yoga Flow</span><span class="sched-instructor">Diane R.</span><span class="sched-duration">60 min</span><span><span class="sched-badge live">Live</span></span></div>
+        <div class="sched-row"><span class="sched-time">11:30 AM</span><span class="sched-class">Zumba®</span><span class="sched-instructor">Maria C.</span><span class="sched-duration">60 min</span><span><span class="sched-badge live">Live</span></span></div>
+        <div class="sched-row"><span class="sched-time">1:00 PM</span><span class="sched-class">Virtual BODYCOMBAT™</span><span class="sched-instructor">LES MILLS Virtual</span><span class="sched-duration">55 min</span><span><span class="sched-badge virtual">Virtual</span></span></div>
+      </div>
+      <div id="sched-sun" class="sched-day">
+        <div class="sched-row header"><span>Time</span><span>Class</span><span>Instructor</span><span>Duration</span><span>Type</span></div>
+        <div class="sched-row"><span class="sched-time">8:00 AM</span><span class="sched-class">Yoga &amp; Meditation</span><span class="sched-instructor">Diane R.</span><span class="sched-duration">75 min</span><span><span class="sched-badge live">Live</span></span></div>
+        <div class="sched-row"><span class="sched-time">10:00 AM</span><span class="sched-class">Indoor Cycling</span><span class="sched-instructor">Kevin L.</span><span class="sched-duration">45 min</span><span><span class="sched-badge live">Live</span></span></div>
+        <div class="sched-row"><span class="sched-time">11:30 AM</span><span class="sched-class">Virtual BODYPUMP™</span><span class="sched-instructor">LES MILLS Virtual</span><span class="sched-duration">55 min</span><span><span class="sched-badge virtual">Virtual</span></span></div>
+        <div class="sched-row"><span class="sched-time">1:00 PM</span><span class="sched-class">Barre</span><span class="sched-instructor">Amanda S.</span><span class="sched-duration">50 min</span><span><span class="sched-badge live">Live</span></span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- LES MILLS -->
+  <section class="lm-section">
+    <div class="lm-inner">
+      <p class="section-label">Powered By</p>
+      <h2 class="section-title">LES MILLS <span class="accent">Virtual</span></h2>
+      <div class="lm-grid">
+        <div class="lm-image">
+          <img src="images/virtual-studio.jpg" alt="LES MILLS Virtual Studio">
+        </div>
+        <div>
+          <p style="color:rgba(255,255,255,0.65);line-height:1.8;margin-bottom:2rem">Forum Fitness is one of the only clubs in Bayonne offering LES MILLS Virtual — a state-of-the-art studio where world-class workouts are projected at near-cinema quality, 30+ times per day.</p>
+          <div class="lm-programs">
+            <div class="lm-prog"><div class="lm-prog-color" style="background:#e8192c"></div><div><h4>BODYPUMP™</h4><p>The world's #1 barbell class — tone &amp; strengthen all major muscle groups</p></div></div>
+            <div class="lm-prog"><div class="lm-prog-color" style="background:#f5a623"></div><div><h4>BODYCOMBAT™</h4><p>Martial arts-inspired cardio that builds power and burns major calories</p></div></div>
+            <div class="lm-prog"><div class="lm-prog-color" style="background:#059669"></div><div><h4>BODYBALANCE™</h4><p>Yoga, Pilates &amp; Tai Chi fusion for flexibility and mental calm</p></div></div>
+            <div class="lm-prog"><div class="lm-prog-color" style="background:#7c3aed"></div><div><h4>LES MILLS SPRINT™</h4><p>30-minute HIIT cycling workout — maximum results in minimum time</p></div></div>
+            <div class="lm-prog"><div class="lm-prog-color" style="background:#0284c7"></div><div><h4>SH'BAM™</h4><p>Super fun dance workout — easy moves with serious cardio benefits</p></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <img src="images/logo.png" alt="Forum Fitness" onerror="this.outerHTML='<div style=\'font-family:var(--fh);font-size:1.4rem;font-weight:900;margin-bottom:1.2rem\'>FORUM<span style=\'color:var(--accent)\'>.</span>FITNESS</div>'">
+      <p>A true hybrid fitness experience in Bayonne, NJ.</p>
+      <div class="footer-contact">
+        <a href="tel:2013390050">201-339-0050</a>
+        <a href="https://maps.google.com/?q=21+West+25th+Street+Bayonne+NJ" target="_blank">21-29 West 25th Street, Bayonne, NJ</a>
+      </div>
+    </div>
+    <div class="footer-col"><h4>Explore</h4><a href="index.html">Home</a><a href="memberships.html">Memberships</a><a href="classes.html">Classes</a><a href="index.html#amenities">Amenities</a></div>
+    <div class="footer-col"><h4>Get Started</h4><a href="https://form.jotform.com/forumfitness/be-our-guest" target="_blank">Free Guest Pass</a><a href="memberships.html">Join Now</a><a href="https://form.jotform.com/forumfitness/release" target="_blank">Member Release</a></div>
+    <div class="footer-col"><h4>Hours</h4><a>Mon–Fri: 5:30 AM – 10 PM</a><a>Saturday: 7 AM – 7 PM</a><a>Sunday: 8 AM – 5 PM</a></div>
+  </div>
+  <div class="footer-bottom">
+    <p>&copy; 2026 Forum Fitness Club &middot; Bayonne, NJ</p>
+    <div class="footer-socials"><a href="http://fb.com/forumfitness" target="_blank">f</a><a href="#">in</a><a href="#">yt</a></div>
+  </div>
+</footer>
+
+<script src="app.js"></script>
+<script>
+function filterCats(cat, btn) {
+  document.querySelectorAll('.cat-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('.class-card').forEach(card => {
+    card.style.display = (cat === 'all' || card.dataset.cat.includes(cat)) ? 'block' : 'none';
+  });
+}
+function showDay(day, btn) {
+  document.querySelectorAll('.sched-tab').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.sched-day').forEach(d => d.classList.remove('show'));
+  btn.classList.add('active');
+  document.getElementById('sched-' + day).classList.add('show');
+}
+</script>
+</body>
+</html>

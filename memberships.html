@@ -1,0 +1,884 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Forum Fitness Club | Bayonne, NJ — Train Without Limits</title>
+<link rel="stylesheet" href="style.css">
+<style>
+/* ---- HERO ---- */
+.hero {
+  position: relative; min-height: 100vh;
+  display: flex; align-items: center;
+  overflow: hidden;
+}
+.hero-bg {
+  position: absolute; inset: 0; z-index: 0;
+  background-image: url('images/hero-bg.jpg');
+  background-size: cover; background-position: center top;
+  filter: brightness(0.28);
+}
+.hero-bg::after {
+  content: '';
+  position: absolute; inset: 0;
+  background: linear-gradient(90deg, rgba(8,8,8,0.92) 40%, rgba(8,8,8,0.3) 100%);
+}
+.hero-content {
+  position: relative; z-index: 1;
+  max-width: 1280px; width: 100%; margin: 0 auto;
+  padding: 0 2.5rem;
+  display: grid; grid-template-columns: 1fr 420px;
+  gap: 4rem; align-items: center;
+}
+.hero-left { padding: 6rem 0; }
+.hero-eyebrow {
+  display: flex; align-items: center; gap: 0.75rem;
+  font-size: 0.72rem; font-weight: 700;
+  letter-spacing: 0.28em; text-transform: uppercase;
+  color: var(--accent); margin-bottom: 1.4rem;
+}
+.hero-eyebrow::before { content: ''; width: 30px; height: 2px; background: var(--accent); }
+.hero-title {
+  font-family: var(--fh);
+  font-size: clamp(4rem, 9vw, 8rem);
+  font-weight: 900; line-height: 0.9;
+  text-transform: uppercase; letter-spacing: -0.015em;
+}
+.hero-title .line2 {
+  display: block;
+  -webkit-text-stroke: 2px rgba(255,255,255,0.6);
+  color: transparent;
+}
+.hero-title .line3 { display: block; color: var(--accent); }
+.hero-subtitle {
+  font-size: 1.05rem; font-weight: 300;
+  color: rgba(255,255,255,0.65); line-height: 1.75;
+  max-width: 500px; margin: 1.8rem 0 2.5rem;
+}
+.hero-ctas { display: flex; gap: 1rem; flex-wrap: wrap; }
+.hero-stats {
+  display: flex; gap: 2.5rem;
+  margin-top: 3.5rem; padding-top: 2.5rem;
+  border-top: 1px solid rgba(255,255,255,0.12);
+}
+.hstat { }
+.hstat-num {
+  font-family: var(--fh); font-size: 2.6rem; font-weight: 900; line-height: 1;
+}
+.hstat-num sup { font-size: 1.2rem; color: var(--accent); }
+.hstat-lbl {
+  font-size: 0.7rem; font-weight: 600; letter-spacing: 0.18em;
+  text-transform: uppercase; color: var(--muted); margin-top: 4px;
+}
+
+/* ---- HERO CARD ---- */
+.hero-card {
+  background: rgba(22,22,22,0.95);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 6px; padding: 2rem;
+  backdrop-filter: blur(10px);
+}
+.hero-card h3 {
+  font-family: var(--fh); font-size: 1.4rem; font-weight: 800;
+  text-transform: uppercase; letter-spacing: 0.05em;
+  margin-bottom: 1.5rem;
+}
+.hero-card h3 span { color: var(--accent); }
+.hcard-plan {
+  border: 1px solid var(--border); border-radius: 4px;
+  padding: 1.2rem; margin-bottom: 1rem;
+  cursor: pointer; transition: border-color 0.2s, background 0.2s;
+  display: flex; align-items: center; justify-content: space-between;
+}
+.hcard-plan:hover { border-color: var(--accent); background: rgba(214,58,31,0.05); }
+.hcard-plan.selected { border-color: var(--accent); background: rgba(214,58,31,0.1); }
+.hplan-name { font-size: 0.9rem; font-weight: 700; }
+.hplan-desc { font-size: 0.75rem; color: var(--muted); margin-top: 2px; }
+.hplan-price {
+  font-family: var(--fh); font-size: 1.4rem; font-weight: 800;
+  color: var(--accent); white-space: nowrap;
+}
+.hplan-price span { font-size: 0.7rem; color: var(--muted); font-family: var(--ff); }
+.hero-card .btn-primary { width: 100%; text-align: center; margin-top: 0.5rem; }
+.hero-card-note {
+  font-size: 0.72rem; color: var(--muted); text-align: center;
+  margin-top: 0.75rem; line-height: 1.5;
+}
+
+/* ---- MARQUEE ---- */
+/* already in global */
+
+/* ---- ABOUT STRIP ---- */
+.about-strip { background: var(--dark); padding: 4rem 0; }
+.about-grid {
+  max-width: 1280px; margin: 0 auto; padding: 0 2.5rem;
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 4rem; align-items: center;
+}
+.about-img-wrap { position: relative; border-radius: 4px; overflow: hidden; }
+.about-img-wrap img { width: 100%; height: 400px; object-fit: cover; }
+.about-img-badge {
+  position: absolute; bottom: 1.5rem; left: 1.5rem;
+  background: var(--accent); color: #fff;
+  padding: 0.6rem 1.2rem; border-radius: 3px;
+  font-family: var(--fh); font-size: 1.1rem; font-weight: 800;
+  text-transform: uppercase; letter-spacing: 0.05em;
+}
+.about-text p {
+  font-size: 0.98rem; color: rgba(255,255,255,0.65);
+  line-height: 1.8; margin-top: 1.2rem;
+}
+.about-pillars {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 2rem;
+}
+.pillar {
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: 4px; padding: 1.2rem;
+}
+.pillar-icon { font-size: 1.4rem; margin-bottom: 0.4rem; }
+.pillar h4 { font-size: 0.88rem; font-weight: 700; color: var(--white); }
+.pillar p { font-size: 0.78rem; color: var(--muted); margin-top: 2px; line-height: 1.5; }
+
+/* ---- PACKAGES PREVIEW ---- */
+.packages-section { padding: 5rem 0; background: var(--black); }
+.section-head {
+  max-width: 1280px; margin: 0 auto; padding: 0 2.5rem;
+  display: flex; justify-content: space-between; align-items: flex-end;
+  margin-bottom: 3rem;
+}
+.section-head-right a {
+  font-size: 0.8rem; font-weight: 700; letter-spacing: 0.12em;
+  text-transform: uppercase; color: var(--accent);
+  border-bottom: 1px solid var(--accent); padding-bottom: 2px;
+  transition: opacity 0.2s;
+}
+.section-head-right a:hover { opacity: 0.75; }
+.packages-grid {
+  max-width: 1280px; margin: 0 auto; padding: 0 2.5rem;
+  display: grid; grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+}
+.pkg-card {
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: 5px; overflow: hidden;
+  transition: transform 0.25s, border-color 0.25s;
+  cursor: pointer; position: relative;
+}
+.pkg-card:hover { transform: translateY(-5px); border-color: rgba(255,255,255,0.2); }
+.pkg-card.featured { border-color: var(--accent); }
+.pkg-badge {
+  position: absolute; top: 1rem; right: 1rem; z-index: 2;
+  background: var(--accent); color: #fff;
+  font-size: 0.62rem; font-weight: 800;
+  letter-spacing: 0.15em; text-transform: uppercase;
+  padding: 0.3rem 0.75rem; border-radius: 2px;
+}
+.pkg-img { width: 100%; height: 200px; object-fit: cover; }
+.pkg-img-placeholder {
+  width: 100%; height: 200px;
+  background: linear-gradient(135deg, #1a1a1a 0%, #2a1a10 100%);
+  display: flex; align-items: center; justify-content: center;
+}
+.pkg-img-placeholder span {
+  font-family: var(--fh); font-size: 3rem; font-weight: 900;
+  opacity: 0.15; text-transform: uppercase; letter-spacing: 0.1em;
+}
+.pkg-body { padding: 1.5rem; }
+.pkg-tag {
+  font-size: 0.65rem; font-weight: 700; letter-spacing: 0.2em;
+  text-transform: uppercase; color: var(--accent); margin-bottom: 0.5rem;
+}
+.pkg-name {
+  font-family: var(--fh); font-size: 1.5rem; font-weight: 800;
+  text-transform: uppercase; letter-spacing: 0.03em; color: var(--white);
+}
+.pkg-short { font-size: 0.83rem; color: var(--muted); margin: 0.5rem 0 1rem; line-height: 1.6; }
+.pkg-price-row { display: flex; align-items: baseline; gap: 6px; margin-bottom: 1.2rem; }
+.pkg-price {
+  font-family: var(--fh); font-size: 2.2rem; font-weight: 900; color: var(--white);
+}
+.pkg-price-per { font-size: 0.78rem; color: var(--muted); }
+.pkg-features { list-style: none; margin-bottom: 1.4rem; }
+.pkg-features li {
+  display: flex; align-items: center; gap: 8px;
+  font-size: 0.82rem; color: rgba(255,255,255,0.7);
+  padding: 0.35rem 0; border-bottom: 1px solid rgba(255,255,255,0.05);
+}
+.pkg-features li::before {
+  content: ''; width: 6px; height: 6px; border-radius: 50%;
+  background: var(--accent); flex-shrink: 0;
+}
+.pkg-ctas { display: flex; gap: 0.75rem; }
+.pkg-ctas .btn-primary, .pkg-ctas .btn-outline { flex: 1; text-align: center; padding: 0.75rem 1rem; }
+
+/* ---- CLASSES PREVIEW ---- */
+.classes-preview { padding: 5rem 0; background: var(--mid); }
+.classes-scroll {
+  max-width: 1280px; margin: 2rem auto 0; padding: 0 2.5rem;
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem;
+}
+.class-tile {
+  position: relative; border-radius: 4px; overflow: hidden;
+  height: 280px; cursor: pointer;
+}
+.class-tile img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.4s; }
+.class-tile:hover img { transform: scale(1.06); }
+.class-tile-overlay {
+  position: absolute; inset: 0;
+  background: linear-gradient(to top, rgba(8,8,8,0.92) 0%, rgba(8,8,8,0.1) 60%);
+}
+.class-tile-content {
+  position: absolute; bottom: 0; left: 0; right: 0;
+  padding: 1.2rem;
+}
+.class-tile-tag {
+  font-size: 0.62rem; font-weight: 700; letter-spacing: 0.2em;
+  text-transform: uppercase; color: var(--accent); margin-bottom: 0.3rem;
+}
+.class-tile-name {
+  font-family: var(--fh); font-size: 1.3rem; font-weight: 800;
+  text-transform: uppercase; color: var(--white);
+}
+.class-tile-sub { font-size: 0.75rem; color: rgba(255,255,255,0.6); margin-top: 2px; }
+
+/* ---- HYBRID SECTION ---- */
+.hybrid-section { padding: 5rem 0; background: var(--black); }
+.hybrid-inner {
+  max-width: 1280px; margin: 0 auto; padding: 0 2.5rem;
+  display: grid; grid-template-columns: 1fr 1fr; gap: 5rem;
+  align-items: center;
+}
+.hybrid-img { position: relative; }
+.hybrid-img img { width: 100%; height: 450px; object-fit: cover; border-radius: 4px; }
+.hybrid-img-overlay {
+  position: absolute; bottom: -1px; left: -1px; right: -1px;
+  background: linear-gradient(to top, rgba(8,8,8,1) 0%, transparent 40%);
+  height: 200px; border-radius: 4px;
+}
+.hybrid-formats { margin-top: 2rem; display: flex; flex-direction: column; gap: 1px; }
+.hformat {
+  background: var(--card); border: 1px solid var(--border);
+  padding: 1.2rem 1.5rem;
+  display: flex; align-items: center; gap: 1.5rem;
+  transition: background 0.2s;
+}
+.hformat:hover { background: #1e1e1e; }
+.hformat-num {
+  font-family: var(--fh); font-size: 2.5rem; font-weight: 900;
+  color: rgba(255,255,255,0.1); line-height: 1; flex-shrink: 0; width: 40px;
+}
+.hformat-title {
+  font-family: var(--fh); font-size: 1.1rem; font-weight: 800;
+  text-transform: uppercase; letter-spacing: 0.04em;
+}
+.hformat-desc { font-size: 0.82rem; color: var(--muted); margin-top: 2px; }
+.hformat-badge {
+  margin-left: auto; font-size: 0.62rem; font-weight: 700;
+  letter-spacing: 0.15em; text-transform: uppercase;
+  background: rgba(214,58,31,0.15); color: var(--accent);
+  border: 1px solid rgba(214,58,31,0.3); padding: 0.25rem 0.7rem;
+  border-radius: 2px; white-space: nowrap;
+}
+
+/* ---- TESTIMONIALS ---- */
+.testimonials { padding: 5rem 0; background: var(--dark); }
+.testi-grid {
+  max-width: 1280px; margin: 3rem auto 0; padding: 0 2.5rem;
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem;
+}
+.testi-card {
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: 5px; padding: 1.8rem;
+}
+.testi-stars { display: flex; gap: 3px; margin-bottom: 1rem; }
+.testi-stars span { color: var(--accent2); font-size: 0.9rem; }
+.testi-text {
+  font-size: 0.9rem; color: rgba(255,255,255,0.75); line-height: 1.75;
+  font-style: italic;
+}
+.testi-author { display: flex; align-items: center; gap: 12px; margin-top: 1.5rem; }
+.testi-avatar {
+  width: 40px; height: 40px; border-radius: 50%;
+  background: var(--accent); display: flex;
+  align-items: center; justify-content: center;
+  font-family: var(--fh); font-size: 1rem; font-weight: 800;
+  flex-shrink: 0;
+}
+.testi-name { font-size: 0.85rem; font-weight: 700; }
+.testi-since { font-size: 0.72rem; color: var(--muted); }
+
+/* ---- CTA BANNER ---- */
+.cta-banner {
+  position: relative; padding: 5rem 0; overflow: hidden;
+  background: var(--accent);
+}
+.cta-banner-bg {
+  position: absolute; inset: 0;
+  background-image: url('images/cycling-studio.jpg');
+  background-size: cover; background-position: center;
+  opacity: 0.18; mix-blend-mode: overlay;
+}
+.cta-inner {
+  position: relative; z-index: 1;
+  max-width: 1280px; margin: 0 auto; padding: 0 2.5rem;
+  display: flex; justify-content: space-between; align-items: center; gap: 3rem;
+}
+.cta-text h2 {
+  font-family: var(--fh); font-size: clamp(2rem, 4vw, 3.5rem);
+  font-weight: 900; text-transform: uppercase; line-height: 1;
+  color: #fff;
+}
+.cta-text h2 .outline { -webkit-text-stroke: 2px #fff; color: transparent; }
+.cta-text p { font-size: 1rem; color: rgba(255,255,255,0.85); margin-top: 0.75rem; font-weight: 300; }
+.cta-actions { display: flex; gap: 1rem; flex-shrink: 0; }
+
+/* ---- FADE ANIMATIONS ---- */
+.fade-up {
+  opacity: 0; transform: translateY(22px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+.fade-up.visible { opacity: 1; transform: translateY(0); }
+.fade-in {
+  opacity: 0; transition: opacity 0.7s ease;
+}
+.fade-in.visible { opacity: 1; }
+
+/* ---- RESPONSIVE ---- */
+@media (max-width: 1024px) {
+  .hero-content { grid-template-columns: 1fr; }
+  .hero-card { display: none; }
+  .hero-left { padding: 4rem 0; }
+  .about-grid { grid-template-columns: 1fr; }
+  .packages-grid { grid-template-columns: 1fr 1fr; }
+  .hybrid-inner { grid-template-columns: 1fr; }
+  .hybrid-img { display: none; }
+  .classes-scroll { grid-template-columns: repeat(2, 1fr); }
+  .testi-grid { grid-template-columns: 1fr 1fr; }
+  .cta-inner { flex-direction: column; text-align: center; }
+}
+@media (max-width: 640px) {
+  .packages-grid { grid-template-columns: 1fr; padding: 0 1.2rem; }
+  .classes-scroll { grid-template-columns: 1fr 1fr; padding: 0 1.2rem; }
+  .testi-grid { grid-template-columns: 1fr; padding: 0 1.2rem; }
+  .hero-left { padding: 3rem 0; }
+  .section-head { padding: 0 1.2rem; }
+  .cta-inner { padding: 0 1.2rem; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+  <div class="navbar-inner">
+    <a href="index.html" class="nav-logo">
+      <img src="images/logo.png" alt="Forum Fitness Club" onerror="this.style.display='none';this.nextSibling.style.display='flex'">
+      <span style="display:none;font-family:var(--fh);font-size:1.3rem;font-weight:900;letter-spacing:0.04em">FORUM<span style="color:var(--accent)">.</span>FITNESS</span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="index.html" class="active">Home</a></li>
+      <li><a href="memberships.html">Memberships</a></li>
+      <li><a href="classes.html">Classes</a></li>
+      <li><a href="index.html#amenities">Amenities</a></li>
+      <li><a href="index.html#contact">Contact</a></li>
+    </ul>
+    <div class="nav-right">
+      <a href="cart.html" class="cart-link">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>
+        Cart <span class="cart-badge" style="display:none">0</span>
+      </a>
+      <a href="https://form.jotform.com/forumfitness/be-our-guest" target="_blank" class="btn-nav-primary">Free Pass</a>
+      <button class="hamburger" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</nav>
+<div class="mobile-nav">
+  <a href="index.html">Home</a>
+  <a href="memberships.html">Memberships</a>
+  <a href="classes.html">Classes</a>
+  <a href="index.html#amenities">Amenities</a>
+  <a href="index.html#contact">Contact</a>
+  <a href="cart.html">View Cart</a>
+  <a href="https://form.jotform.com/forumfitness/be-our-guest" target="_blank" class="btn-nav-primary">Get a Free Pass</a>
+</div>
+
+<main class="page-wrap">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-content">
+      <div class="hero-left">
+        <p class="hero-eyebrow">Bayonne, NJ &mdash; 21-29 West 25th Street</p>
+        <h1 class="hero-title">
+          Train<br>
+          <span class="line2">Without</span><br>
+          <span class="line3">Limits.</span>
+        </h1>
+        <p class="hero-subtitle">Forum Fitness Club delivers a true hybrid experience — live group classes, immersive LES MILLS virtual training, and on-demand workouts. Fitness has no boundaries here.</p>
+        <div class="hero-ctas">
+          <a href="memberships.html" class="btn-primary">View Memberships</a>
+          <a href="https://form.jotform.com/forumfitness/be-our-guest" target="_blank" class="btn-outline">Get a Free Guest Pass</a>
+        </div>
+        <div class="hero-stats">
+          <div class="hstat">
+            <div class="hstat-num">150<sup>+</sup></div>
+            <div class="hstat-lbl">On-Demand Classes</div>
+          </div>
+          <div class="hstat">
+            <div class="hstat-num">3</div>
+            <div class="hstat-lbl">Training Formats</div>
+          </div>
+          <div class="hstat">
+            <div class="hstat-num">30</div>
+            <div class="hstat-lbl">Day Free Trial</div>
+          </div>
+        </div>
+      </div>
+      <div class="hero-card fade-in">
+        <h3>Choose Your <span>Plan</span></h3>
+        <div class="hcard-plan selected" onclick="selectPlan(this,'classic')" id="plan-classic">
+          <div>
+            <div class="hplan-name">Classic Membership</div>
+            <div class="hplan-desc">Full gym access &amp; group classes</div>
+          </div>
+          <div class="hplan-price">$39<span>/mo</span></div>
+        </div>
+        <div class="hcard-plan" onclick="selectPlan(this,'elite')" id="plan-elite">
+          <div>
+            <div class="hplan-name">Elite Membership</div>
+            <div class="hplan-desc">+ On-demand &amp; LES MILLS virtual</div>
+          </div>
+          <div class="hplan-price">$59<span>/mo</span></div>
+        </div>
+        <div class="hcard-plan" onclick="selectPlan(this,'premium')" id="plan-premium">
+          <div>
+            <div class="hplan-name">Premium All-Access</div>
+            <div class="hplan-desc">Everything + personal training session</div>
+          </div>
+          <div class="hplan-price">$89<span>/mo</span></div>
+        </div>
+        <a href="memberships.html" class="btn-primary">Join Now</a>
+        <p class="hero-card-note">No long-term contract required. Cancel anytime.<br>First month includes a free guest pass.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- MARQUEE -->
+  <div class="marquee-bar">
+    <div class="marquee-inner">
+      <span class="marquee-item">Live Classes</span><span class="marquee-sep">/</span>
+      <span class="marquee-item">LES MILLS Virtual</span><span class="marquee-sep">/</span>
+      <span class="marquee-item">BODYPUMP</span><span class="marquee-sep">/</span>
+      <span class="marquee-item">Indoor Cycling</span><span class="marquee-sep">/</span>
+      <span class="marquee-item">Zumba</span><span class="marquee-sep">/</span>
+      <span class="marquee-item">HIIT Training</span><span class="marquee-sep">/</span>
+      <span class="marquee-item">Yoga &amp; Stretch</span><span class="marquee-sep">/</span>
+      <span class="marquee-item">On-Demand Anywhere</span><span class="marquee-sep">/</span>
+      <span class="marquee-item">BODYCOMBAT</span><span class="marquee-sep">/</span>
+      <span class="marquee-item">Strength Training</span><span class="marquee-sep">/</span>
+      <span class="marquee-item">Live Classes</span><span class="marquee-sep">/</span>
+      <span class="marquee-item">LES MILLS Virtual</span><span class="marquee-sep">/</span>
+      <span class="marquee-item">BODYPUMP</span><span class="marquee-sep">/</span>
+      <span class="marquee-item">Indoor Cycling</span><span class="marquee-sep">/</span>
+      <span class="marquee-item">Zumba</span><span class="marquee-sep">/</span>
+      <span class="marquee-item">HIIT Training</span><span class="marquee-sep">/</span>
+      <span class="marquee-item">Yoga &amp; Stretch</span><span class="marquee-sep">/</span>
+      <span class="marquee-item">On-Demand Anywhere</span><span class="marquee-sep">/</span>
+      <span class="marquee-item">BODYCOMBAT</span><span class="marquee-sep">/</span>
+      <span class="marquee-item">Strength Training</span><span class="marquee-sep">/</span>
+    </div>
+  </div>
+
+  <!-- ABOUT -->
+  <section class="about-strip">
+    <div class="about-grid">
+      <div class="about-img-wrap fade-in">
+        <img src="images/cycling-studio.jpg" alt="Forum Fitness Live Classes">
+        <div class="about-img-badge">Live Every Day</div>
+      </div>
+      <div class="about-text fade-up">
+        <p class="section-label">About Forum Fitness</p>
+        <h2 class="section-title">The Fitness World<br>Has <span class="accent">Changed Forever.</span></h2>
+        <p>Flexibility is king. At Forum Fitness Club, we've built a true hybrid experience — the perfect blend of live in-club energy and digital freedom. Our members enjoy live group fitness led by Bayonne's best instructors, an immersive LES MILLS virtual studio, and 150+ on-demand classes available anywhere, any time.</p>
+        <p>Experience dynamic music, energy, and movement — bringing together the unforgettable feelings of connection, camaraderie, and commitment.</p>
+        <div class="about-pillars">
+          <div class="pillar fade-up">
+            <div class="pillar-icon"><img src="images/cycling-studio.jpg" style="width:36px;height:36px;object-fit:cover;border-radius:50%;" alt=""></div>
+            <h4>Live Instruction</h4>
+            <p>Expert Forum instructors, real energy</p>
+          </div>
+          <div class="pillar fade-up">
+            <h4>LES MILLS Studio</h4>
+            <p>Cinematic big-screen in-club experience</p>
+          </div>
+          <div class="pillar fade-up">
+            <h4>On-Demand Access</h4>
+            <p>150+ classes, 15–55 min formats</p>
+          </div>
+          <div class="pillar fade-up">
+            <h4>Hybrid Flexibility</h4>
+            <p>Train live, virtual, or at home — your choice</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MEMBERSHIP PACKAGES PREVIEW -->
+  <section class="packages-section" id="memberships">
+    <div class="section-head">
+      <div>
+        <p class="section-label fade-up">Membership Plans</p>
+        <h2 class="section-title fade-up">Pick Your <span class="accent">Perfect Plan</span></h2>
+      </div>
+      <div class="section-head-right"><a href="memberships.html">See All Plans &rarr;</a></div>
+    </div>
+    <div class="packages-grid">
+      <div class="pkg-card fade-up" onclick="location.href='package-detail.html?id=classic'">
+        <img class="pkg-img" src="images/group-fitness.jpg" alt="Classic Membership">
+        <div class="pkg-body">
+          <p class="pkg-tag">Best for Beginners</p>
+          <h3 class="pkg-name">Classic</h3>
+          <p class="pkg-short">Full gym access with unlimited group fitness classes and free-weight area.</p>
+          <div class="pkg-price-row">
+            <span class="pkg-price">$39</span>
+            <span class="pkg-price-per">/month</span>
+          </div>
+          <ul class="pkg-features">
+            <li>Unlimited gym access</li>
+            <li>All live group fitness classes</li>
+            <li>Free-weight & cardio floor</li>
+            <li>Locker room access</li>
+          </ul>
+          <div class="pkg-ctas">
+            <a href="package-detail.html?id=classic" class="btn-outline">Learn More</a>
+            <button class="btn-primary" onclick="event.stopPropagation();Cart.add({id:'classic',name:'Classic Membership',price:39,period:'month'})">Add to Cart</button>
+          </div>
+        </div>
+      </div>
+      <div class="pkg-card featured fade-up" onclick="location.href='package-detail.html?id=elite'">
+        <div class="pkg-badge">Most Popular</div>
+        <img class="pkg-img" src="images/cycling-studio.jpg" alt="Elite Membership">
+        <div class="pkg-body">
+          <p class="pkg-tag">Most Popular Choice</p>
+          <h3 class="pkg-name">Elite</h3>
+          <p class="pkg-short">Everything in Classic, plus LES MILLS virtual studio and on-demand access from anywhere.</p>
+          <div class="pkg-price-row">
+            <span class="pkg-price">$59</span>
+            <span class="pkg-price-per">/month</span>
+          </div>
+          <ul class="pkg-features">
+            <li>All Classic features</li>
+            <li>LES MILLS Virtual Studio</li>
+            <li>150+ On-Demand classes</li>
+            <li>ZOOM live-stream access</li>
+          </ul>
+          <div class="pkg-ctas">
+            <a href="package-detail.html?id=elite" class="btn-outline">Learn More</a>
+            <button class="btn-primary" onclick="event.stopPropagation();Cart.add({id:'elite',name:'Elite Membership',price:59,period:'month'})">Add to Cart</button>
+          </div>
+        </div>
+      </div>
+      <div class="pkg-card fade-up" onclick="location.href='package-detail.html?id=premium'">
+        <div class="pkg-badge" style="background:var(--accent2);color:#111">All-Access</div>
+        <img class="pkg-img" src="images/gym-floor.jpg" alt="Premium Membership">
+        <div class="pkg-body">
+          <p class="pkg-tag">Ultimate Experience</p>
+          <h3 class="pkg-name">Premium</h3>
+          <p class="pkg-short">The complete Forum experience. Everything in Elite plus monthly personal training sessions.</p>
+          <div class="pkg-price-row">
+            <span class="pkg-price">$89</span>
+            <span class="pkg-price-per">/month</span>
+          </div>
+          <ul class="pkg-features">
+            <li>All Elite features</li>
+            <li>2 personal training sessions/mo</li>
+            <li>Guest pass included monthly</li>
+            <li>Priority class booking</li>
+          </ul>
+          <div class="pkg-ctas">
+            <a href="package-detail.html?id=premium" class="btn-outline">Learn More</a>
+            <button class="btn-primary" onclick="event.stopPropagation();Cart.add({id:'premium',name:'Premium All-Access',price:89,period:'month'})">Add to Cart</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CLASSES PREVIEW -->
+  <section class="classes-preview">
+    <div style="max-width:1280px;margin:0 auto;padding:0 2.5rem;">
+      <div style="display:flex;justify-content:space-between;align-items:flex-end">
+        <div>
+          <p class="section-label">Group Fitness</p>
+          <h2 class="section-title">Classes For <span class="accent">Every Body</span></h2>
+        </div>
+        <a href="classes.html" style="font-size:0.8rem;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:var(--accent);border-bottom:1px solid var(--accent);padding-bottom:2px;">See Full Schedule &rarr;</a>
+      </div>
+    </div>
+    <div class="classes-scroll">
+      <div class="class-tile fade-in">
+        <img src="images/group-fitness.jpg" alt="Indoor Cycling">
+        <div class="class-tile-overlay"></div>
+        <div class="class-tile-content">
+          <p class="class-tile-tag">Cardio</p>
+          <p class="class-tile-name">Indoor Cycling</p>
+          <p class="class-tile-sub">High-energy rides synced to music</p>
+        </div>
+      </div>
+      <div class="class-tile fade-in">
+        <img src="images/gym-floor.jpg" alt="Strength Training">
+        <div class="class-tile-overlay"></div>
+        <div class="class-tile-content">
+          <p class="class-tile-tag">Strength</p>
+          <p class="class-tile-name">BODYPUMP</p>
+          <p class="class-tile-sub">The original barbell class</p>
+        </div>
+      </div>
+      <div class="class-tile fade-in">
+        <img src="images/virtual-studio.jpg" alt="Zumba">
+        <div class="class-tile-overlay"></div>
+        <div class="class-tile-content">
+          <p class="class-tile-tag">Dance</p>
+          <p class="class-tile-name">Zumba</p>
+          <p class="class-tile-sub">Latin rhythms, total-body movement</p>
+        </div>
+      </div>
+      <div class="class-tile fade-in">
+        <img src="images/cycling-studio.jpg" alt="HIIT">
+        <div class="class-tile-overlay"></div>
+        <div class="class-tile-content">
+          <p class="class-tile-tag">HIIT</p>
+          <p class="class-tile-name">HIIT &amp; Core</p>
+          <p class="class-tile-sub">Intervals built for results</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HYBRID SECTION -->
+  <section class="hybrid-section">
+    <div class="hybrid-inner">
+      <div class="hybrid-img fade-in">
+        <img src="images/gym-floor.jpg" alt="Forum Fitness Hybrid">
+        <div class="hybrid-img-overlay"></div>
+      </div>
+      <div>
+        <p class="section-label fade-up">Hybrid Experience</p>
+        <h2 class="section-title fade-up">Three Ways<br>To <span class="accent">Train.</span></h2>
+        <div class="hybrid-formats fade-up">
+          <div class="hformat">
+            <div class="hformat-num">01</div>
+            <div>
+              <div class="hformat-title">Live Group Fitness</div>
+              <div class="hformat-desc">In-club classes with Forum's expert instructors. Daily schedules, all skill levels.</div>
+            </div>
+            <span class="hformat-badge">In Club</span>
+          </div>
+          <div class="hformat">
+            <div class="hformat-num">02</div>
+            <div>
+              <div class="hformat-title">LES MILLS Virtual Studio</div>
+              <div class="hformat-desc">Immersive big-screen classes with cinematic lighting and chart-topping music.</div>
+            </div>
+            <span class="hformat-badge">In Club</span>
+          </div>
+          <div class="hformat">
+            <div class="hformat-num">03</div>
+            <div>
+              <div class="hformat-title">On-Demand Anywhere</div>
+              <div class="hformat-desc">150+ classes in 15, 30, 45 &amp; 55-minute formats. First 30 days completely free.</div>
+            </div>
+            <span class="hformat-badge">Anywhere</span>
+          </div>
+          <div class="hformat">
+            <div class="hformat-num">04</div>
+            <div>
+              <div class="hformat-title">Live-Stream via Zoom</div>
+              <div class="hformat-desc">Join Forum's rockstar instructors live from the comfort of your home.</div>
+            </div>
+            <span class="hformat-badge">Remote</span>
+          </div>
+        </div>
+        <div style="margin-top:2rem;display:flex;gap:1rem;flex-wrap:wrap">
+          <a href="https://form.jotform.com/forumfitness/on-demand" target="_blank" class="btn-primary">Start 30-Day Free Trial</a>
+          <a href="classes.html" class="btn-outline">See Class Schedule</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section class="testimonials">
+    <div style="max-width:1280px;margin:0 auto;padding:0 2.5rem">
+      <p class="section-label">Member Reviews</p>
+      <h2 class="section-title">What Our<br>Members <span class="accent">Say.</span></h2>
+    </div>
+    <div class="testi-grid">
+      <div class="testi-card fade-up">
+        <div class="testi-stars">
+          <span>&#9733;</span><span>&#9733;</span><span>&#9733;</span><span>&#9733;</span><span>&#9733;</span>
+        </div>
+        <p class="testi-text">"Forum Fitness completely changed how I approach working out. The live cycling classes are incredible — the energy in that room is unlike anything I've experienced at a chain gym. The instructors genuinely care about your results."</p>
+        <div class="testi-author">
+          <div class="testi-avatar">ML</div>
+          <div>
+            <div class="testi-name">Maria L.</div>
+            <div class="testi-since">Member since 2021 &middot; Elite Plan</div>
+          </div>
+        </div>
+      </div>
+      <div class="testi-card fade-up">
+        <div class="testi-stars">
+          <span>&#9733;</span><span>&#9733;</span><span>&#9733;</span><span>&#9733;</span><span>&#9733;</span>
+        </div>
+        <p class="testi-text">"I travel a lot for work so the on-demand classes are a game changer. I can keep my routine going from a hotel room with the same quality programming I get in the club. The LES MILLS virtual studio is also mind-blowing."</p>
+        <div class="testi-author">
+          <div class="testi-avatar" style="background:#333">JR</div>
+          <div>
+            <div class="testi-name">James R.</div>
+            <div class="testi-since">Member since 2020 &middot; Premium Plan</div>
+          </div>
+        </div>
+      </div>
+      <div class="testi-card fade-up">
+        <div class="testi-stars">
+          <span>&#9733;</span><span>&#9733;</span><span>&#9733;</span><span>&#9733;</span><span>&#9733;</span>
+        </div>
+        <p class="testi-text">"As a beginner I was nervous about joining a gym but Forum Fitness made me feel so welcome from day one. The Zumba class is my absolute favorite. I've lost 20 pounds and gained a community. Worth every penny."</p>
+        <div class="testi-author">
+          <div class="testi-avatar" style="background:#1a6b3c">DK</div>
+          <div>
+            <div class="testi-name">Diana K.</div>
+            <div class="testi-since">Member since 2022 &middot; Classic Plan</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- AMENITIES -->
+  <section style="padding:5rem 0;background:var(--black)" id="amenities">
+    <div style="max-width:1280px;margin:0 auto;padding:0 2.5rem">
+      <p class="section-label">The Facility</p>
+      <h2 class="section-title">World-Class <span class="accent">Amenities.</span></h2>
+      <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:1px;margin-top:3rem;border:1px solid var(--border)">
+        <div class="amenity-box fade-up"><img src="images/group-fitness.jpg" alt=""><div class="amenity-label">Group Fitness Studio</div></div>
+        <div class="amenity-box fade-up"><img src="images/gym-floor.jpg" alt=""><div class="amenity-label">Free Weights Floor</div></div>
+        <div class="amenity-box fade-up"><img src="images/virtual-studio.jpg" alt=""><div class="amenity-label">Virtual Studio</div></div>
+        <div class="amenity-box fade-up"><img src="images/cycling-studio.jpg" alt=""><div class="amenity-label">Cycling Studio</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA BANNER -->
+  <section class="cta-banner">
+    <div class="cta-banner-bg"></div>
+    <div class="cta-inner">
+      <div class="cta-text">
+        <h2>Ready to <span class="outline">Join</span><br>The Club?</h2>
+        <p>No commitment required. Your first guest pass is completely free.</p>
+      </div>
+      <div class="cta-actions">
+        <a href="memberships.html" class="btn-white">View Memberships</a>
+        <a href="https://form.jotform.com/forumfitness/be-our-guest" target="_blank" class="btn-outline">Free Guest Pass</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section style="padding:5rem 0;background:var(--dark)" id="contact">
+    <div style="max-width:1280px;margin:0 auto;padding:0 2.5rem;display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center">
+      <div class="fade-up">
+        <p class="section-label">Find Us</p>
+        <h2 class="section-title">Visit <span class="accent">Forum Fitness</span></h2>
+        <div style="margin-top:2rem;display:flex;flex-direction:column;gap:1.2rem">
+          <div style="display:flex;align-items:flex-start;gap:1rem">
+            <div style="width:40px;height:40px;background:var(--accent);border-radius:3px;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-weight:800;font-size:0.9rem">LOC</div>
+            <div><div style="font-weight:700;margin-bottom:3px">Address</div><div style="color:var(--muted);font-size:0.9rem">21-29 West 25th Street<br>Bayonne, NJ</div></div>
+          </div>
+          <div style="display:flex;align-items:flex-start;gap:1rem">
+            <div style="width:40px;height:40px;background:var(--card);border:1px solid var(--border);border-radius:3px;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-weight:800;font-size:0.75rem">TEL</div>
+            <div><div style="font-weight:700;margin-bottom:3px">Phone</div><a href="tel:2013390050" style="color:var(--accent);font-size:0.9rem">201-339-0050</a></div>
+          </div>
+          <div style="display:flex;align-items:flex-start;gap:1rem">
+            <div style="width:40px;height:40px;background:var(--card);border:1px solid var(--border);border-radius:3px;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-weight:800;font-size:0.7rem">HRS</div>
+            <div><div style="font-weight:700;margin-bottom:3px">Hours</div><div style="color:var(--muted);font-size:0.9rem;line-height:1.7">Mon–Fri: 5:30 AM – 10:00 PM<br>Saturday: 7:00 AM – 7:00 PM<br>Sunday: 8:00 AM – 5:00 PM</div></div>
+          </div>
+        </div>
+      </div>
+      <div class="fade-in" style="border-radius:5px;overflow:hidden;height:300px;background:var(--card);border:1px solid var(--border);display:flex;align-items:center;justify-content:center">
+        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3022.7!2d-74.115!3d40.665!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x89c257b0!2sForum+Fitness+Club%2C+Bayonne%2C+NJ!5e0!3m2!1sen!2sus!4v1" width="100%" height="300" style="border:0" allowfullscreen loading="lazy" title="Forum Fitness Location"></iframe>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- FOOTER -->
+<footer class="site-footer">
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <img src="images/logo.png" alt="Forum Fitness Club" onerror="this.outerHTML='<div style=\'font-family:var(--fh);font-size:1.4rem;font-weight:900;margin-bottom:1.2rem\'>FORUM<span style=\'color:var(--accent)\'>.</span>FITNESS</div>'">
+      <p>A true hybrid fitness experience in Bayonne, NJ. Live classes, virtual training, and on-demand workouts — fitness without boundaries.</p>
+      <div class="footer-contact">
+        <a href="tel:2013390050">201-339-0050</a>
+        <a href="https://maps.google.com/?q=21+West+25th+Street+Bayonne+NJ" target="_blank">21-29 West 25th Street, Bayonne, NJ</a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Explore</h4>
+      <a href="index.html">Home</a>
+      <a href="memberships.html">Memberships</a>
+      <a href="classes.html">Class Schedule</a>
+      <a href="index.html#amenities">Amenities</a>
+      <a href="index.html#contact">Location</a>
+    </div>
+    <div class="footer-col">
+      <h4>Get Started</h4>
+      <a href="https://form.jotform.com/forumfitness/be-our-guest" target="_blank">Free Guest Pass</a>
+      <a href="https://form.jotform.com/forumfitness/on-demand" target="_blank">30-Day Free Trial</a>
+      <a href="memberships.html">Join Now</a>
+      <a href="https://form.jotform.com/forumfitness/release" target="_blank">Member Release</a>
+    </div>
+    <div class="footer-col">
+      <h4>Hours</h4>
+      <a>Mon–Fri: 5:30 AM – 10 PM</a>
+      <a>Saturday: 7 AM – 7 PM</a>
+      <a>Sunday: 8 AM – 5 PM</a>
+      <h4 style="margin-top:1.5rem">Community</h4>
+      <a href="http://fb.com/forumfitness" target="_blank">Facebook</a>
+      <a href="https://form.jotform.com/forumfitness/private-facebook-group" target="_blank">Private Member Group</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>&copy; 2026 Forum Fitness Club &middot; Bayonne, NJ. Website redesign concept.</p>
+    <div class="footer-socials">
+      <a href="http://fb.com/forumfitness" target="_blank">f</a>
+      <a href="#">in</a>
+      <a href="#">yt</a>
+    </div>
+  </div>
+</footer>
+
+<style>
+.amenity-box { background:var(--card); overflow:hidden; position:relative; }
+.amenity-box img { width:100%;height:180px;object-fit:cover;filter:brightness(0.55);transition:filter 0.3s; }
+.amenity-box:hover img { filter:brightness(0.75); }
+.amenity-label { position:absolute;bottom:0;left:0;right:0;padding:0.75rem 1rem;font-family:var(--fh);font-size:1rem;font-weight:800;text-transform:uppercase;letter-spacing:0.05em;background:linear-gradient(to top,rgba(8,8,8,0.95),transparent); }
+@media(max-width:860px){[style*="grid-template-columns:repeat(4"]{grid-template-columns:repeat(2,1fr)!important}}
+@media(max-width:640px){[style*="grid-template-columns:1fr 1fr"]{grid-template-columns:1fr!important}[style*="grid-template-columns:1fr 420px"]{grid-template-columns:1fr!important}}
+</style>
+
+<script src="app.js"></script>
+<script>
+function selectPlan(el, id) {
+  document.querySelectorAll('.hcard-plan').forEach(p => p.classList.remove('selected'));
+  el.classList.add('selected');
+}
+</script>
+</body>
+</html>

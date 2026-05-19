@@ -1,0 +1,643 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Checkout | Forum Fitness Club</title>
+<link rel="stylesheet" href="style.css">
+<style>
+.page-hero {
+  background: var(--dark); border-bottom: 1px solid var(--border);
+  padding: 3rem 0 2.5rem;
+}
+.page-hero-inner { max-width:1280px;margin:0 auto;padding:0 2.5rem; }
+.breadcrumb-row { font-size:0.75rem;color:var(--muted);margin-bottom:1rem; }
+.breadcrumb-row a { color:var(--muted);transition:color .2s; }
+.breadcrumb-row a:hover { color:var(--accent); }
+.breadcrumb-row span { margin:0 .4rem; }
+.page-hero h1 {
+  font-family:var(--fh);font-size:clamp(2.2rem,5vw,4rem);
+  font-weight:900;text-transform:uppercase;line-height:1;
+}
+.page-hero h1 span { color:var(--accent); }
+
+/* Progress */
+.checkout-progress {
+  max-width:600px;margin:2.5rem auto;padding:0 2.5rem;
+  display:flex;align-items:center;gap:0;
+}
+.prog-step {
+  display:flex;align-items:center;gap:0.5rem;
+  font-size:0.72rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;
+  color:var(--muted);flex:1;
+}
+.prog-step.active { color:var(--white); }
+.prog-step.done { color:var(--accent); }
+.prog-num {
+  width:28px;height:28px;border-radius:50%;
+  border:2px solid var(--border);
+  display:flex;align-items:center;justify-content:center;
+  font-size:0.75rem;font-weight:800;flex-shrink:0;
+}
+.prog-step.active .prog-num { border-color:var(--white);color:var(--white); }
+.prog-step.done .prog-num { border-color:var(--accent);background:var(--accent);color:#fff; }
+.prog-line { flex:1;height:1px;background:var(--border);margin:0 0.5rem; }
+.prog-line.done { background:var(--accent); }
+
+/* Layout */
+.checkout-layout {
+  max-width:1280px;margin:0 auto;padding:2rem 2.5rem 4rem;
+  display:grid;grid-template-columns:1fr 380px;gap:3rem;align-items:start;
+}
+
+/* Form */
+.checkout-section {
+  background:var(--card);border:1px solid var(--border);border-radius:5px;
+  padding:2rem;margin-bottom:1.5rem;
+}
+.checkout-section h3 {
+  font-family:var(--fh);font-size:1.2rem;font-weight:800;text-transform:uppercase;
+  margin-bottom:1.5rem;padding-bottom:1rem;border-bottom:1px solid var(--border);
+  display:flex;align-items:center;gap:0.75rem;
+}
+.checkout-section h3 .sec-num {
+  width:26px;height:26px;background:var(--accent);border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  font-size:0.75rem;color:#fff;flex-shrink:0;
+}
+
+.form-row { display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-bottom:1rem; }
+.form-row.full { grid-template-columns:1fr; }
+.form-group { display:flex;flex-direction:column;gap:5px; }
+.form-group label {
+  font-size:0.73rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;
+  color:var(--muted);
+}
+.form-control {
+  background:var(--steel);border:1px solid var(--border);color:var(--white);
+  padding:0.8rem 1rem;border-radius:3px;font-family:var(--ff);font-size:0.95rem;
+  transition:border-color .2s;width:100%;
+}
+.form-control::placeholder { color:#555; }
+.form-control:focus { outline:none;border-color:var(--accent); }
+.form-control.error { border-color:#e53935; }
+.form-hint { font-size:0.72rem;color:var(--muted); }
+
+/* Plan radio */
+.plan-choice {
+  border:1.5px solid var(--border);border-radius:4px;padding:1.2rem;
+  margin-bottom:0.75rem;cursor:pointer;transition:border-color .2s,background .2s;
+  display:grid;grid-template-columns:auto 1fr auto;gap:1rem;align-items:center;
+}
+.plan-choice:hover { border-color:rgba(255,255,255,0.25); }
+.plan-choice.selected { border-color:var(--accent);background:rgba(214,58,31,0.06); }
+.plan-radio { width:18px;height:18px;border-radius:50%;border:2px solid var(--border);flex-shrink:0;transition:all .2s;position:relative; }
+.plan-choice.selected .plan-radio { border-color:var(--accent); }
+.plan-choice.selected .plan-radio::after { content:'';position:absolute;top:3px;left:3px;width:8px;height:8px;border-radius:50%;background:var(--accent); }
+.plan-name { font-weight:700;font-size:0.95rem; }
+.plan-sub { font-size:0.78rem;color:var(--muted);margin-top:2px; }
+.plan-price-tag { font-family:var(--fh);font-size:1.5rem;font-weight:900;color:var(--accent);white-space:nowrap; }
+.plan-price-tag small { font-family:var(--ff);font-size:0.7rem;color:var(--muted);font-weight:400; }
+
+/* Payment card */
+.card-icons { display:flex;gap:0.5rem;margin-bottom:1rem; }
+.card-icon {
+  padding:4px 10px;background:var(--steel);border:1px solid var(--border);
+  border-radius:3px;font-size:0.7rem;font-weight:800;letter-spacing:0.05em;
+  color:rgba(255,255,255,0.5);
+}
+.card-number-wrap { position:relative; }
+.card-number-wrap .card-type {
+  position:absolute;right:10px;top:50%;transform:translateY(-50%);
+  font-size:0.7rem;font-weight:800;color:var(--muted);
+}
+.expiry-cvv { display:grid;grid-template-columns:1fr 1fr;gap:1rem; }
+
+/* Terms */
+.terms-check {
+  display:flex;align-items:flex-start;gap:0.75rem;
+  font-size:0.82rem;color:rgba(255,255,255,0.65);line-height:1.55;
+  cursor:pointer;
+}
+.terms-check input[type="checkbox"] { margin-top:2px;flex-shrink:0;accent-color:var(--accent); }
+.terms-check a { color:var(--accent); }
+
+/* Order sidebar */
+.order-panel {
+  background:var(--card);border:1px solid var(--border);border-radius:5px;
+  padding:1.8rem;position:sticky;top:90px;
+}
+.order-panel h3 {
+  font-family:var(--fh);font-size:1.1rem;font-weight:800;text-transform:uppercase;
+  margin-bottom:1.5rem;padding-bottom:1rem;border-bottom:1px solid var(--border);
+}
+.order-line {
+  display:flex;justify-content:space-between;align-items:flex-start;
+  font-size:0.85rem;margin-bottom:0.9rem;gap:0.5rem;
+}
+.order-line .ol-name { color:var(--muted);flex:1; }
+.order-line .ol-price { font-weight:700;white-space:nowrap; }
+.order-total-line {
+  border-top:1px solid var(--border);margin-top:1rem;padding-top:1rem;
+  display:flex;justify-content:space-between;align-items:center;
+}
+.order-total-label { font-size:0.9rem;font-weight:700; }
+.order-total-amt { font-family:var(--fh);font-size:1.8rem;font-weight:900; }
+
+.place-order-btn {
+  width:100%;margin-top:1.5rem;padding:1.15rem;
+  background:var(--accent);color:#fff;border:none;border-radius:3px;
+  font-family:var(--fh);font-size:1.1rem;font-weight:800;text-transform:uppercase;
+  letter-spacing:0.08em;cursor:pointer;transition:background .2s,transform .15s;
+}
+.place-order-btn:hover { background:var(--accent-dark);transform:translateY(-1px); }
+.place-order-btn:disabled { background:var(--steel);cursor:not-allowed;transform:none; }
+
+.secure-note {
+  display:flex;align-items:center;justify-content:center;gap:0.4rem;
+  font-size:0.72rem;color:var(--muted);margin-top:0.75rem;
+}
+.secure-note span { color:#4caf50; }
+
+.guarantee-box {
+  margin-top:1.5rem;padding:1rem;
+  background:rgba(76,175,80,0.06);border:1px solid rgba(76,175,80,0.2);
+  border-radius:4px;
+}
+.guarantee-box p {
+  font-size:0.78rem;color:rgba(255,255,255,0.6);line-height:1.6;
+}
+.guarantee-box strong { color:#4caf50; }
+
+/* Success modal */
+.success-overlay {
+  position:fixed;inset:0;z-index:9999;
+  background:rgba(8,8,8,0.95);
+  display:none;align-items:center;justify-content:center;
+  backdrop-filter:blur(10px);
+}
+.success-overlay.show { display:flex; }
+.success-modal {
+  background:var(--card);border:1px solid rgba(76,175,80,0.3);
+  border-radius:8px;padding:3rem;text-align:center;max-width:500px;width:90%;
+}
+.success-check {
+  width:80px;height:80px;background:rgba(76,175,80,0.15);border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  font-size:2.2rem;margin:0 auto 1.5rem;
+  border:2px solid rgba(76,175,80,0.4);
+}
+.success-modal h2 {
+  font-family:var(--fh);font-size:2.2rem;font-weight:900;text-transform:uppercase;
+  margin-bottom:0.5rem;
+}
+.success-modal h2 span { color:#4caf50; }
+.success-modal p { color:var(--muted);font-size:0.9rem;line-height:1.7;margin-bottom:1.5rem; }
+.success-modal .conf-num {
+  font-family:var(--fh);font-size:1.4rem;font-weight:900;color:var(--accent);
+  margin-bottom:1.5rem;
+}
+
+@media(max-width:860px) {
+  .checkout-layout { grid-template-columns:1fr; }
+  .order-panel { position:static; }
+}
+@media(max-width:600px) {
+  .form-row { grid-template-columns:1fr; }
+  .expiry-cvv { grid-template-columns:1fr; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+  <div class="navbar-inner">
+    <a href="index.html" class="nav-logo">
+      <img src="images/logo.png" alt="Forum Fitness Club" onerror="this.outerHTML='<span style=\'font-family:var(--fh);font-size:1.3rem;font-weight:900\'>FORUM<span style=\'color:var(--accent)\'>.</span>FITNESS</span>'">
+    </a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="memberships.html">Memberships</a></li>
+      <li><a href="classes.html">Classes</a></li>
+      <li><a href="index.html#amenities">Amenities</a></li>
+      <li><a href="index.html#contact">Contact</a></li>
+    </ul>
+    <div class="nav-right">
+      <a href="cart.html" class="cart-link">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+        Cart <span class="cart-badge" style="display:none">0</span>
+      </a>
+      <a href="https://form.jotform.com/forumfitness/be-our-guest" target="_blank" class="btn-nav-primary">Free Pass</a>
+    </div>
+    <button class="hamburger"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+<div class="mobile-nav">
+  <a href="index.html">Home</a>
+  <a href="memberships.html">Memberships</a>
+  <a href="classes.html">Classes</a>
+  <a href="index.html#contact">Contact</a>
+  <a href="cart.html">Cart</a>
+</div>
+
+<main class="page-wrap">
+
+  <div class="page-hero">
+    <div class="page-hero-inner">
+      <div class="breadcrumb-row">
+        <a href="index.html">Home</a><span>›</span>
+        <a href="cart.html">Cart</a><span>›</span>
+        Checkout
+      </div>
+      <h1>Secure <span>Checkout</span></h1>
+    </div>
+  </div>
+
+  <!-- PROGRESS -->
+  <div class="checkout-progress">
+    <div class="prog-step done">
+      <div class="prog-num">✓</div>
+      <span>Cart</span>
+    </div>
+    <div class="prog-line done"></div>
+    <div class="prog-step active">
+      <div class="prog-num">2</div>
+      <span>Details</span>
+    </div>
+    <div class="prog-line"></div>
+    <div class="prog-step">
+      <div class="prog-num">3</div>
+      <span>Confirm</span>
+    </div>
+  </div>
+
+  <div class="checkout-layout">
+
+    <!-- LEFT: Form -->
+    <div id="checkoutForm">
+
+      <!-- SECTION 1: Contact Info -->
+      <div class="checkout-section">
+        <h3><span class="sec-num">1</span> Contact Information</h3>
+        <div class="form-row">
+          <div class="form-group">
+            <label>First Name *</label>
+            <input type="text" class="form-control" id="firstName" placeholder="John" autocomplete="given-name">
+          </div>
+          <div class="form-group">
+            <label>Last Name *</label>
+            <input type="text" class="form-control" id="lastName" placeholder="Doe" autocomplete="family-name">
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Email Address *</label>
+            <input type="email" class="form-control" id="email" placeholder="john@email.com" autocomplete="email">
+          </div>
+          <div class="form-group">
+            <label>Phone Number *</label>
+            <input type="tel" class="form-control" id="phone" placeholder="(201) 555-0123" autocomplete="tel">
+          </div>
+        </div>
+        <div class="form-row full">
+          <div class="form-group">
+            <label>Date of Birth *</label>
+            <input type="date" class="form-control" id="dob">
+            <span class="form-hint">Must be 18+ to join without parent/guardian</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- SECTION 2: Address -->
+      <div class="checkout-section">
+        <h3><span class="sec-num">2</span> Home Address</h3>
+        <div class="form-row full">
+          <div class="form-group">
+            <label>Street Address *</label>
+            <input type="text" class="form-control" id="address" placeholder="123 Main Street" autocomplete="street-address">
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>City *</label>
+            <input type="text" class="form-control" id="city" placeholder="Bayonne" autocomplete="address-level2">
+          </div>
+          <div class="form-group">
+            <label>State *</label>
+            <select class="form-control" id="state" autocomplete="address-level1">
+              <option value="">Select State</option>
+              <option value="NJ" selected>New Jersey</option>
+              <option value="NY">New York</option>
+              <option value="CT">Connecticut</option>
+              <option value="PA">Pennsylvania</option>
+              <option value="other">Other</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>ZIP Code *</label>
+            <input type="text" class="form-control" id="zip" placeholder="07002" maxlength="5" autocomplete="postal-code">
+          </div>
+          <div class="form-group">
+            <label>Emergency Contact Phone</label>
+            <input type="tel" class="form-control" id="emergencyPhone" placeholder="(201) 555-0000">
+          </div>
+        </div>
+      </div>
+
+      <!-- SECTION 3: Membership Plan -->
+      <div class="checkout-section" id="planSection">
+        <h3><span class="sec-num">3</span> Membership Plan</h3>
+        <p style="font-size:0.83rem;color:var(--muted);margin-bottom:1.5rem">Confirm or change your selected membership plan.</p>
+
+        <div class="plan-choice selected" onclick="selectPlan(this, 'classic', 29)" id="planClassic">
+          <div class="plan-radio"></div>
+          <div>
+            <div class="plan-name">Classic Membership</div>
+            <div class="plan-sub">Full gym access · Cardio & weights floor · Locker rooms</div>
+          </div>
+          <div class="plan-price-tag">$29<small>/mo</small></div>
+        </div>
+        <div class="plan-choice" onclick="selectPlan(this, 'premium', 49)" id="planPremium">
+          <div class="plan-radio"></div>
+          <div>
+            <div class="plan-name">Premium Membership</div>
+            <div class="plan-sub">Everything in Classic + All group fitness classes + LES MILLS</div>
+          </div>
+          <div class="plan-price-tag">$49<small>/mo</small></div>
+        </div>
+        <div class="plan-choice" onclick="selectPlan(this, 'elite', 79)" id="planElite">
+          <div class="plan-radio"></div>
+          <div>
+            <div class="plan-name">Elite Membership</div>
+            <div class="plan-sub">Everything in Premium + PT sessions + On-Demand + Nutrition</div>
+          </div>
+          <div class="plan-price-tag">$79<small>/mo</small></div>
+        </div>
+      </div>
+
+      <!-- SECTION 4: Payment -->
+      <div class="checkout-section">
+        <h3><span class="sec-num">4</span> Payment Information</h3>
+        <div class="card-icons">
+          <span class="card-icon">VISA</span>
+          <span class="card-icon">MC</span>
+          <span class="card-icon">AMEX</span>
+          <span class="card-icon">DISC</span>
+        </div>
+        <div class="form-row full">
+          <div class="form-group">
+            <label>Cardholder Name *</label>
+            <input type="text" class="form-control" id="cardName" placeholder="John M. Doe" autocomplete="cc-name">
+          </div>
+        </div>
+        <div class="form-row full">
+          <div class="form-group">
+            <label>Card Number *</label>
+            <div class="card-number-wrap">
+              <input type="text" class="form-control" id="cardNumber" placeholder="1234 5678 9012 3456" maxlength="19" oninput="formatCard(this)" autocomplete="cc-number">
+              <span class="card-type" id="cardType"></span>
+            </div>
+          </div>
+        </div>
+        <div class="expiry-cvv">
+          <div class="form-group">
+            <label>Expiry Date *</label>
+            <input type="text" class="form-control" id="expiry" placeholder="MM / YY" maxlength="7" oninput="formatExpiry(this)" autocomplete="cc-exp">
+          </div>
+          <div class="form-group">
+            <label>CVV *</label>
+            <input type="text" class="form-control" id="cvv" placeholder="123" maxlength="4" autocomplete="cc-csc">
+          </div>
+        </div>
+        <div style="margin-top:1rem">
+          <label class="terms-check">
+            <input type="checkbox" id="saveCard">
+            Save card for future payments (encrypted &amp; secure)
+          </label>
+        </div>
+      </div>
+
+      <!-- SECTION 5: Agreements -->
+      <div class="checkout-section">
+        <h3><span class="sec-num">5</span> Agreements</h3>
+        <div style="display:flex;flex-direction:column;gap:1rem">
+          <label class="terms-check">
+            <input type="checkbox" id="agreeTerms" required>
+            I agree to Forum Fitness Club's <a href="#">Membership Agreement</a> and <a href="#">Terms of Service</a>. I understand my membership auto-renews monthly and I may cancel with 30 days written notice.
+          </label>
+          <label class="terms-check">
+            <input type="checkbox" id="agreeHealth" required>
+            I confirm I am in good health and do not have any medical conditions that would prevent safe participation in fitness activities. I have read and agree to the <a href="https://form.jotform.com/forumfitness/release" target="_blank">Member Release Form</a>.
+          </label>
+          <label class="terms-check">
+            <input type="checkbox" id="agreeAge" required>
+            I confirm I am 18 years of age or older, or have parental/guardian consent.
+          </label>
+          <label class="terms-check">
+            <input type="checkbox" id="agreeMarketing">
+            I'd like to receive emails about Forum Fitness promotions, class schedules, and member updates. (optional)
+          </label>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- RIGHT: Order Panel -->
+    <div>
+      <div class="order-panel">
+        <h3>Order Summary</h3>
+        <div id="orderLines">
+          <!-- Populated by JS -->
+        </div>
+        <div style="margin-top:1rem;padding-top:1rem;border-top:1px solid var(--border)">
+          <div class="order-line">
+            <span class="ol-name">Enrollment Fee (one-time)</span>
+            <span class="ol-price">$49.00</span>
+          </div>
+          <div class="order-line">
+            <span class="ol-name">First Month's Dues</span>
+            <span class="ol-price" id="firstMonthAmt">$0.00</span>
+          </div>
+        </div>
+        <div class="order-total-line">
+          <span class="order-total-label">Due Today</span>
+          <span class="order-total-amt" id="dueToday">$0.00</span>
+        </div>
+
+        <button class="place-order-btn" id="placeOrderBtn" onclick="placeOrder()">
+          Complete Membership
+        </button>
+        <div class="secure-note">
+          <span>🔒</span> 256-bit SSL encrypted · Secure checkout
+        </div>
+
+        <div class="guarantee-box">
+          <p><strong>100% Money-Back Guarantee</strong><br>
+          If you're not completely satisfied within your first 30 days, we'll give you a full refund. No questions asked.</p>
+        </div>
+      </div>
+
+      <div style="background:var(--card);border:1px solid var(--border);border-radius:5px;padding:1.5rem;margin-top:1rem">
+        <div style="font-size:0.72rem;font-weight:700;letter-spacing:0.15em;text-transform:uppercase;margin-bottom:1rem;color:var(--muted)">Questions? Contact Us</div>
+        <a href="tel:2013390050" style="display:flex;align-items:center;gap:0.6rem;font-size:0.88rem;color:var(--white);margin-bottom:0.75rem">
+          <span style="color:var(--accent)">📞</span> 201-339-0050
+        </a>
+        <div style="font-size:0.78rem;color:var(--muted);line-height:1.6">
+          Mon–Fri: 5:30 AM – 10 PM<br>
+          Sat: 7 AM – 7 PM · Sun: 8 AM – 5 PM
+        </div>
+      </div>
+    </div>
+  </div>
+
+</main>
+
+<!-- FOOTER -->
+<footer class="site-footer">
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <img src="images/logo.png" alt="Forum Fitness Club" onerror="this.outerHTML='<div style=\'font-family:var(--fh);font-size:1.4rem;font-weight:900;margin-bottom:1.2rem\'>FORUM<span style=\'color:var(--accent)\'>.</span>FITNESS</div>'">
+      <p>A true hybrid fitness experience in Bayonne, NJ. Since 1982.</p>
+      <div class="footer-contact">
+        <a href="tel:2013390050">201-339-0050</a>
+        <a href="https://maps.google.com/?q=21+West+25th+Street+Bayonne+NJ" target="_blank">21-29 West 25th Street, Bayonne, NJ</a>
+      </div>
+    </div>
+    <div class="footer-col"><h4>Explore</h4><a href="index.html">Home</a><a href="memberships.html">Memberships</a><a href="classes.html">Classes</a></div>
+    <div class="footer-col"><h4>Get Started</h4><a href="https://form.jotform.com/forumfitness/be-our-guest" target="_blank">Free Guest Pass</a><a href="cart.html">My Cart</a></div>
+    <div class="footer-col"><h4>Hours</h4><a>Mon–Fri: 5:30 AM – 10 PM</a><a>Saturday: 7 AM – 7 PM</a><a>Sunday: 8 AM – 5 PM</a></div>
+  </div>
+  <div class="footer-bottom">
+    <p>&copy; 2026 Forum Fitness Club · Bayonne, NJ</p>
+    <div class="footer-socials"><a href="http://fb.com/forumfitness" target="_blank">f</a><a href="#">in</a><a href="#">yt</a></div>
+  </div>
+</footer>
+
+<!-- SUCCESS MODAL -->
+<div class="success-overlay" id="successOverlay">
+  <div class="success-modal">
+    <div class="success-check">✓</div>
+    <h2>Welcome to <span>Forum!</span></h2>
+    <p>Your membership is confirmed! You'll receive a welcome email within 24 hours with your membership card and everything you need to get started.</p>
+    <div class="conf-num" id="confNum">#FF-000000</div>
+    <p style="margin-bottom:2rem">Stop by the front desk at <strong>21-29 West 25th Street, Bayonne, NJ</strong> to pick up your access key fob. Bring a valid ID.</p>
+    <div style="display:flex;gap:1rem;flex-wrap:wrap">
+      <a href="classes.html" class="btn-primary" style="flex:1;text-align:center">View Class Schedule</a>
+      <a href="index.html" class="btn-outline" style="flex:1;text-align:center">Back to Home</a>
+    </div>
+  </div>
+</div>
+
+<script src="app.js"></script>
+<script>
+let selectedPlan = { id: 'classic', price: 29 };
+
+function selectPlan(el, id, price) {
+  document.querySelectorAll('.plan-choice').forEach(p => p.classList.remove('selected'));
+  el.classList.add('selected');
+  selectedPlan = { id, price };
+  updateOrderPanel();
+}
+
+function updateOrderPanel() {
+  const cartItems = Cart.get();
+  const lines = document.getElementById('orderLines');
+
+  if (cartItems.length > 0) {
+    lines.innerHTML = cartItems.map(item =>
+      `<div class="order-line">
+        <span class="ol-name">${item.name} × ${item.qty}</span>
+        <span class="ol-price">$${(item.price * item.qty).toFixed(2)}/mo</span>
+      </div>`
+    ).join('');
+    const sub = Cart.total();
+    const due = sub + 49;
+    document.getElementById('firstMonthAmt').textContent = `$${sub.toFixed(2)}`;
+    document.getElementById('dueToday').textContent = `$${due.toFixed(2)}`;
+  } else {
+    // Show selected plan from form
+    lines.innerHTML = `<div class="order-line">
+      <span class="ol-name">${getPlanName(selectedPlan.id)}</span>
+      <span class="ol-price">$${selectedPlan.price}/mo</span>
+    </div>`;
+    const due = selectedPlan.price + 49;
+    document.getElementById('firstMonthAmt').textContent = `$${selectedPlan.price}.00`;
+    document.getElementById('dueToday').textContent = `$${due}.00`;
+
+    // Highlight matching plan
+    document.querySelectorAll('.plan-choice').forEach(p => p.classList.remove('selected'));
+    const el = document.getElementById('plan' + selectedPlan.id.charAt(0).toUpperCase() + selectedPlan.id.slice(1));
+    if (el) el.classList.add('selected');
+  }
+}
+
+function getPlanName(id) {
+  const names = { classic:'Classic Membership', premium:'Premium Membership', elite:'Elite Membership' };
+  return names[id] || 'Membership';
+}
+
+function formatCard(input) {
+  let v = input.value.replace(/\D/g,'').substring(0,16);
+  input.value = v.replace(/(.{4})/g,'$1 ').trim();
+  const type = document.getElementById('cardType');
+  if (v.startsWith('4')) type.textContent = 'VISA';
+  else if (v.startsWith('5')) type.textContent = 'MC';
+  else if (v.startsWith('3')) type.textContent = 'AMEX';
+  else type.textContent = '';
+}
+
+function formatExpiry(input) {
+  let v = input.value.replace(/\D/g,'');
+  if (v.length >= 2) v = v.substring(0,2) + ' / ' + v.substring(2,4);
+  input.value = v;
+}
+
+function validateForm() {
+  const required = ['firstName','lastName','email','phone','dob','address','city','zip','cardName','cardNumber','expiry','cvv'];
+  let valid = true;
+  required.forEach(id => {
+    const el = document.getElementById(id);
+    if (!el.value.trim()) {
+      el.classList.add('error');
+      valid = false;
+    } else {
+      el.classList.remove('error');
+    }
+  });
+  if (!document.getElementById('agreeTerms').checked ||
+      !document.getElementById('agreeHealth').checked ||
+      !document.getElementById('agreeAge').checked) {
+    showToast('Please agree to all required terms to continue.');
+    valid = false;
+  }
+  if (!valid) showToast('Please fill in all required fields.');
+  return valid;
+}
+
+function placeOrder() {
+  if (!validateForm()) return;
+  const btn = document.getElementById('placeOrderBtn');
+  btn.textContent = 'Processing...';
+  btn.disabled = true;
+  setTimeout(() => {
+    const conf = '#FF-' + Math.floor(100000 + Math.random() * 900000);
+    document.getElementById('confNum').textContent = conf;
+    document.getElementById('successOverlay').classList.add('show');
+    Cart.clear();
+  }, 1800);
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  updateOrderPanel();
+  // Pre-fill plan from cart
+  const cartItems = Cart.get();
+  if (cartItems.length > 0) {
+    document.getElementById('planSection').style.display = 'none';
+  }
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Memberships | Forum Fitness Club — Bayonne, NJ</title>
+<link rel="stylesheet" href="style.css">
+<style>
+/* PAGE HERO */
+.page-hero {
+  position: relative; padding: 7rem 0 4rem;
+  background: var(--dark);
+  overflow: hidden;
+}
+.page-hero-bg {
+  position: absolute; inset: 0;
+  background: url('images/hero-bg.jpg') center/cover no-repeat;
+  filter: brightness(0.15);
+}
+.page-hero-inner {
+  position: relative; z-index: 1;
+  max-width: 1280px; margin: 0 auto; padding: 0 2.5rem;
+}
+.page-hero h1 {
+  font-family: var(--fh); font-size: clamp(3rem,7vw,6rem);
+  font-weight: 900; text-transform: uppercase; line-height: 1;
+  margin: 0.5rem 0 1rem;
+}
+.page-hero h1 span { color: var(--accent); }
+.page-hero p { font-size: 1.05rem; color: rgba(255,255,255,0.6); max-width: 560px; line-height: 1.75; }
+
+/* BILLING TOGGLE */
+.billing-toggle-wrap {
+  background: var(--dark); padding: 2.5rem 0;
+  text-align: center; border-bottom: 1px solid var(--border);
+}
+.billing-toggle {
+  display: inline-flex; background: var(--steel);
+  border-radius: 4px; padding: 4px; gap: 2px;
+}
+.billing-toggle button {
+  padding: 0.6rem 1.8rem; border: none; border-radius: 3px;
+  font-size: 0.8rem; font-weight: 700; letter-spacing: 0.1em;
+  text-transform: uppercase; background: transparent; color: var(--muted);
+  transition: all 0.2s; cursor: pointer;
+}
+.billing-toggle button.active {
+  background: var(--accent); color: #fff;
+}
+.billing-save {
+  display: inline-block; background: var(--accent2); color: var(--black);
+  font-size: 0.68rem; font-weight: 800; letter-spacing: 0.1em;
+  text-transform: uppercase; padding: 2px 8px; border-radius: 3px; margin-left: 8px;
+  vertical-align: middle;
+}
+
+/* PLANS GRID */
+.plans-section { padding: 4rem 0 5rem; background: var(--black); }
+.plans-grid {
+  max-width: 1280px; margin: 0 auto; padding: 0 2.5rem;
+  display: grid; grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem; align-items: start;
+}
+.plan-card {
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: 6px; overflow: hidden;
+  transition: transform 0.2s, border-color 0.2s;
+  position: relative;
+}
+.plan-card:hover { transform: translateY(-4px); border-color: rgba(255,255,255,0.2); }
+.plan-card.featured {
+  border-color: var(--accent);
+  transform: scale(1.03);
+}
+.plan-card.featured:hover { transform: scale(1.03) translateY(-4px); }
+.plan-badge-wrap {
+  background: var(--accent); color: #fff;
+  font-family: var(--fh); font-size: 0.78rem; font-weight: 800;
+  letter-spacing: 0.15em; text-transform: uppercase;
+  text-align: center; padding: 0.45rem;
+}
+.plan-header { padding: 2rem 2rem 1.5rem; border-bottom: 1px solid var(--border); }
+.plan-name {
+  font-family: var(--fh); font-size: 1.8rem; font-weight: 900;
+  text-transform: uppercase; letter-spacing: 0.04em;
+}
+.plan-tagline { font-size: 0.83rem; color: var(--muted); margin-top: 4px; line-height: 1.5; }
+.plan-price-block { margin-top: 1.5rem; }
+.plan-price {
+  font-family: var(--fh); font-size: 3.2rem; font-weight: 900; line-height: 1;
+}
+.plan-price sup { font-size: 1.3rem; vertical-align: top; margin-top: 0.5rem; display: inline-block; }
+.plan-price .per { font-family: var(--ff); font-size: 0.82rem; color: var(--muted); font-weight: 400; }
+.plan-price-annual {
+  font-size: 0.8rem; color: var(--muted); margin-top: 6px;
+}
+.plan-price-annual .savings { color: var(--accent2); font-weight: 700; }
+.plan-enroll-fee { font-size: 0.78rem; color: var(--muted); margin-top: 4px; }
+.plan-body { padding: 1.5rem 2rem 2rem; }
+.plan-features { list-style: none; margin-bottom: 2rem; }
+.plan-features li {
+  display: flex; align-items: flex-start; gap: 0.75rem;
+  font-size: 0.88rem; color: rgba(255,255,255,0.8);
+  padding: 0.55rem 0; border-bottom: 1px solid rgba(255,255,255,0.05);
+  line-height: 1.4;
+}
+.plan-features li:last-child { border-bottom: none; }
+.feat-check {
+  width: 18px; height: 18px; border-radius: 50%;
+  background: rgba(214,58,31,0.15); color: var(--accent);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 0.65rem; font-weight: 900; flex-shrink: 0; margin-top: 1px;
+}
+.feat-check.no { background: rgba(255,255,255,0.05); color: #555; }
+.plan-ctas { display: flex; flex-direction: column; gap: 0.75rem; }
+.plan-ctas .btn-primary, .plan-ctas .btn-outline { text-align: center; width: 100%; }
+.plan-detail-link {
+  text-align: center; font-size: 0.78rem; color: var(--accent);
+  font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase;
+  border-bottom: 1px solid transparent; transition: border-color 0.2s;
+  display: block; margin-top: 0.5rem;
+}
+.plan-detail-link:hover { border-color: var(--accent); }
+
+/* COMPARE TABLE */
+.compare-section { padding: 5rem 0; background: var(--dark); }
+.compare-inner { max-width: 1280px; margin: 0 auto; padding: 0 2.5rem; }
+.compare-table {
+  width: 100%; border-collapse: collapse; margin-top: 3rem;
+  font-size: 0.88rem;
+}
+.compare-table th {
+  font-family: var(--fh); font-size: 1.1rem; font-weight: 800;
+  text-transform: uppercase; letter-spacing: 0.05em;
+  padding: 1.2rem 1.5rem; text-align: left;
+  border-bottom: 2px solid var(--border);
+}
+.compare-table th:first-child { width: 40%; }
+.compare-table th.featured-col { color: var(--accent); }
+.compare-table td {
+  padding: 1rem 1.5rem; border-bottom: 1px solid rgba(255,255,255,0.05);
+  color: rgba(255,255,255,0.75);
+}
+.compare-table td:first-child { font-weight: 600; color: var(--white); }
+.compare-table tr:hover td { background: rgba(255,255,255,0.02); }
+.check-yes { color: #4caf50; font-size: 1rem; }
+.check-no { color: #444; font-size: 1rem; }
+.check-partial { color: var(--accent2); font-size: 0.82rem; font-weight: 600; }
+
+/* ADD-ONS */
+.addons-section { padding: 5rem 0; background: var(--black); }
+.addons-grid {
+  max-width: 1280px; margin: 0 auto; padding: 0 2.5rem;
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; margin-top: 3rem;
+}
+.addon-card {
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: 5px; padding: 1.8rem; transition: border-color 0.2s;
+}
+.addon-card:hover { border-color: rgba(255,255,255,0.25); }
+.addon-icon {
+  width: 46px; height: 46px; border-radius: 4px;
+  background: rgba(214,58,31,0.12); color: var(--accent);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.3rem; margin-bottom: 1.2rem;
+}
+.addon-card h3 { font-family: var(--fh); font-size: 1.2rem; font-weight: 800; text-transform: uppercase; }
+.addon-card p { font-size: 0.85rem; color: var(--muted); margin: 0.5rem 0 1.2rem; line-height: 1.6; }
+.addon-price { font-family: var(--fh); font-size: 1.5rem; font-weight: 900; color: var(--accent); }
+.addon-price span { font-family: var(--ff); font-size: 0.78rem; color: var(--muted); font-weight: 400; }
+.addon-add-btn {
+  margin-top: 1rem; width: 100%; padding: 0.7rem;
+  background: transparent; border: 1px solid var(--border);
+  color: var(--white); border-radius: 3px;
+  font-size: 0.78rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase;
+  cursor: pointer; transition: all 0.2s;
+}
+.addon-add-btn:hover { background: var(--accent); border-color: var(--accent); }
+
+/* FAQ */
+.faq-section { padding: 5rem 0; background: var(--dark); }
+.faq-inner { max-width: 760px; margin: 0 auto; padding: 0 2.5rem; }
+.faq-item {
+  border-bottom: 1px solid var(--border);
+}
+.faq-q {
+  width: 100%; background: none; border: none; color: var(--white);
+  text-align: left; padding: 1.5rem 0; cursor: pointer;
+  font-family: var(--ff); font-size: 1rem; font-weight: 600;
+  display: flex; justify-content: space-between; align-items: center; gap: 1rem;
+}
+.faq-q:hover { color: var(--accent); }
+.faq-icon { font-size: 1.2rem; color: var(--accent); font-weight: 300; flex-shrink: 0; transition: transform 0.3s; }
+.faq-item.open .faq-icon { transform: rotate(45deg); }
+.faq-a {
+  display: none; padding: 0 0 1.5rem;
+  font-size: 0.92rem; color: var(--muted); line-height: 1.8;
+}
+.faq-item.open .faq-a { display: block; }
+
+@media(max-width:960px){
+  .plans-grid { grid-template-columns: 1fr; }
+  .plan-card.featured { transform: none; }
+  .addons-grid { grid-template-columns: 1fr; }
+}
+@media(max-width:640px){
+  .compare-table { display: none; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+  <div class="navbar-inner">
+    <a href="index.html" class="nav-logo">
+      <img src="images/logo.png" alt="Forum Fitness Club" onerror="this.outerHTML='<span style=\'font-family:var(--fh);font-size:1.3rem;font-weight:900\'>FORUM<span style=\'color:var(--accent)\'>.</span>FITNESS</span>'">
+    </a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="memberships.html" class="active">Memberships</a></li>
+      <li><a href="classes.html">Classes</a></li>
+      <li><a href="index.html#amenities">Amenities</a></li>
+      <li><a href="index.html#contact">Contact</a></li>
+    </ul>
+    <div class="nav-right">
+      <a href="cart.html" class="cart-link">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>
+        Cart <span class="cart-badge" style="display:none">0</span>
+      </a>
+      <a href="https://form.jotform.com/forumfitness/be-our-guest" target="_blank" class="btn-nav-primary">Free Guest Pass</a>
+    </div>
+    <button class="hamburger" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+<div class="mobile-nav">
+  <a href="index.html">Home</a>
+  <a href="memberships.html">Memberships</a>
+  <a href="classes.html">Classes</a>
+  <a href="index.html#amenities">Amenities</a>
+  <a href="index.html#contact">Contact</a>
+  <a href="cart.html" class="btn-nav-primary">View Cart</a>
+</div>
+
+<main class="page-wrap">
+
+  <!-- PAGE HERO -->
+  <section class="page-hero">
+    <div class="page-hero-bg"></div>
+    <div class="page-hero-inner">
+      <p class="section-label">Plans &amp; Pricing</p>
+      <h1>Find Your <span>Perfect</span><br>Membership</h1>
+      <p>No contracts. No hidden fees. Just world-class fitness. Cancel anytime — we're confident you'll want to stay.</p>
+    </div>
+  </section>
+
+  <!-- MARQUEE -->
+  <div class="marquee-bar">
+    <div class="marquee-inner">
+      <span class="marquee-item">Classic Membership</span><span class="marquee-sep">✦</span>
+      <span class="marquee-item">Premium Membership</span><span class="marquee-sep">✦</span>
+      <span class="marquee-item">Elite Membership</span><span class="marquee-sep">✦</span>
+      <span class="marquee-item">30-Day Free On-Demand Trial</span><span class="marquee-sep">✦</span>
+      <span class="marquee-item">Free Guest Pass</span><span class="marquee-sep">✦</span>
+      <span class="marquee-item">LES MILLS On Demand</span><span class="marquee-sep">✦</span>
+      <span class="marquee-item">150+ Weekly Classes</span><span class="marquee-sep">✦</span>
+      <span class="marquee-item">Classic Membership</span><span class="marquee-sep">✦</span>
+      <span class="marquee-item">Premium Membership</span><span class="marquee-sep">✦</span>
+      <span class="marquee-item">Elite Membership</span><span class="marquee-sep">✦</span>
+      <span class="marquee-item">30-Day Free On-Demand Trial</span><span class="marquee-sep">✦</span>
+      <span class="marquee-item">Free Guest Pass</span><span class="marquee-sep">✦</span>
+      <span class="marquee-item">LES MILLS On Demand</span><span class="marquee-sep">✦</span>
+      <span class="marquee-item">150+ Weekly Classes</span><span class="marquee-sep">✦</span>
+    </div>
+  </div>
+
+  <!-- BILLING TOGGLE -->
+  <div class="billing-toggle-wrap">
+    <div class="billing-toggle">
+      <button class="active" id="toggle-monthly" onclick="setBilling('monthly')">Monthly</button>
+      <button id="toggle-annual" onclick="setBilling('annual')">Annual <span class="billing-save">Save 20%</span></button>
+    </div>
+  </div>
+
+  <!-- PLANS -->
+  <section class="plans-section">
+    <div class="plans-grid">
+
+      <!-- CLASSIC -->
+      <div class="plan-card fade-up">
+        <div class="plan-header">
+          <div class="plan-name">Classic</div>
+          <div class="plan-tagline">Essential gym access with group fitness classes included.</div>
+          <div class="plan-price-block">
+            <div class="plan-price" id="classic-price">
+              <sup>$</sup>29<span class="per">/mo</span>
+            </div>
+            <div class="plan-price-annual" id="classic-annual" style="display:none">
+              $278/yr &mdash; <span class="savings">Save $70</span>
+            </div>
+            <div class="plan-enroll-fee">$49 enrollment fee (waived first month)</div>
+          </div>
+        </div>
+        <div class="plan-body">
+          <ul class="plan-features">
+            <li><span class="feat-check">✓</span>Unlimited gym floor access</li>
+            <li><span class="feat-check">✓</span>All live group fitness classes</li>
+            <li><span class="feat-check">✓</span>Locker room &amp; showers</li>
+            <li><span class="feat-check">✓</span>Free weights &amp; cardio machines</li>
+            <li><span class="feat-check">✓</span>Stretching &amp; recovery area</li>
+            <li><span class="feat-check no">✗</span><span style="color:var(--muted)">LES MILLS Virtual Studio</span></li>
+            <li><span class="feat-check no">✗</span><span style="color:var(--muted)">LES MILLS On Demand</span></li>
+            <li><span class="feat-check no">✗</span><span style="color:var(--muted)">Personal training discount</span></li>
+            <li><span class="feat-check no">✗</span><span style="color:var(--muted)">Guest privileges</span></li>
+          </ul>
+          <div class="plan-ctas">
+            <button class="btn-primary" onclick="addPlanToCart('classic-monthly','Classic Membership',29)">Add to Cart — $29/mo</button>
+            <a href="package-detail.html?plan=classic" class="plan-detail-link">View Full Details →</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- PREMIUM (FEATURED) -->
+      <div class="plan-card featured fade-up">
+        <div class="plan-badge-wrap">⭐ Most Popular</div>
+        <div class="plan-header">
+          <div class="plan-name" style="color:var(--accent)">Premium</div>
+          <div class="plan-tagline">The full Forum Fitness experience — live, virtual, and on demand.</div>
+          <div class="plan-price-block">
+            <div class="plan-price" id="premium-price">
+              <sup>$</sup>49<span class="per">/mo</span>
+            </div>
+            <div class="plan-price-annual" id="premium-annual" style="display:none">
+              $470/yr &mdash; <span class="savings">Save $118</span>
+            </div>
+            <div class="plan-enroll-fee">$49 enrollment fee (waived first month)</div>
+          </div>
+        </div>
+        <div class="plan-body">
+          <ul class="plan-features">
+            <li><span class="feat-check">✓</span>Everything in Classic</li>
+            <li><span class="feat-check">✓</span>LES MILLS Virtual Studio access</li>
+            <li><span class="feat-check">✓</span>LES MILLS On Demand (700+ workouts)</li>
+            <li><span class="feat-check">✓</span>1 guest pass per month</li>
+            <li><span class="feat-check">✓</span>10% personal training discount</li>
+            <li><span class="feat-check">✓</span>Priority class booking</li>
+            <li><span class="feat-check">✓</span>Private member Facebook group</li>
+            <li><span class="feat-check">✓</span>Monthly fitness assessment</li>
+            <li><span class="feat-check no">✗</span><span style="color:var(--muted)">Unlimited guest privileges</span></li>
+          </ul>
+          <div class="plan-ctas">
+            <button class="btn-primary" onclick="addPlanToCart('premium-monthly','Premium Membership',49)">Add to Cart — $49/mo</button>
+            <a href="package-detail.html?plan=premium" class="plan-detail-link">View Full Details →</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- ELITE -->
+      <div class="plan-card fade-up">
+        <div class="plan-header">
+          <div class="plan-name">Elite</div>
+          <div class="plan-tagline">The ultimate membership with personal coaching and unlimited access.</div>
+          <div class="plan-price-block">
+            <div class="plan-price" id="elite-price">
+              <sup>$</sup>89<span class="per">/mo</span>
+            </div>
+            <div class="plan-price-annual" id="elite-annual" style="display:none">
+              $854/yr &mdash; <span class="savings">Save $214</span>
+            </div>
+            <div class="plan-enroll-fee">Enrollment fee waived</div>
+          </div>
+        </div>
+        <div class="plan-body">
+          <ul class="plan-features">
+            <li><span class="feat-check">✓</span>Everything in Premium</li>
+            <li><span class="feat-check">✓</span>2 personal training sessions/month</li>
+            <li><span class="feat-check">✓</span>Unlimited guest privileges</li>
+            <li><span class="feat-check">✓</span>Personalized workout program</li>
+            <li><span class="feat-check">✓</span>Quarterly body composition analysis</li>
+            <li><span class="feat-check">✓</span>20% retail discount (supplements)</li>
+            <li><span class="feat-check">✓</span>Reserved parking spot</li>
+            <li><span class="feat-check">✓</span>VIP locker assignment</li>
+            <li><span class="feat-check">✓</span>Annual gym bag gift</li>
+          </ul>
+          <div class="plan-ctas">
+            <button class="btn-primary" onclick="addPlanToCart('elite-monthly','Elite Membership',89)">Add to Cart — $89/mo</button>
+            <a href="package-detail.html?plan=elite" class="plan-detail-link">View Full Details →</a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- COMPARE TABLE -->
+  <section class="compare-section">
+    <div class="compare-inner">
+      <p class="section-label">Feature Breakdown</p>
+      <h2 class="section-title">Compare <span class="accent">Plans</span></h2>
+      <table class="compare-table">
+        <thead>
+          <tr>
+            <th>Feature</th>
+            <th>Classic</th>
+            <th class="featured-col">Premium</th>
+            <th>Elite</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Gym floor access</td><td><span class="check-yes">✔</span></td><td><span class="check-yes">✔</span></td><td><span class="check-yes">✔</span></td></tr>
+          <tr><td>Live group fitness classes</td><td><span class="check-yes">✔</span></td><td><span class="check-yes">✔</span></td><td><span class="check-yes">✔</span></td></tr>
+          <tr><td>Free weights &amp; cardio</td><td><span class="check-yes">✔</span></td><td><span class="check-yes">✔</span></td><td><span class="check-yes">✔</span></td></tr>
+          <tr><td>LES MILLS Virtual Studio</td><td><span class="check-no">✗</span></td><td><span class="check-yes">✔</span></td><td><span class="check-yes">✔</span></td></tr>
+          <tr><td>LES MILLS On Demand</td><td><span class="check-no">✗</span></td><td><span class="check-yes">✔</span></td><td><span class="check-yes">✔</span></td></tr>
+          <tr><td>Guest passes</td><td><span class="check-no">✗</span></td><td class="check-partial">1/month</td><td>Unlimited</td></tr>
+          <tr><td>Personal training discount</td><td><span class="check-no">✗</span></td><td class="check-partial">10% off</td><td class="check-partial">Included (2/mo)</td></tr>
+          <tr><td>Priority booking</td><td><span class="check-no">✗</span></td><td><span class="check-yes">✔</span></td><td><span class="check-yes">✔</span></td></tr>
+          <tr><td>Personalized program</td><td><span class="check-no">✗</span></td><td><span class="check-no">✗</span></td><td><span class="check-yes">✔</span></td></tr>
+          <tr><td>Enrollment fee</td><td>$49</td><td>$49</td><td>Waived</td></tr>
+          <tr><td>Monthly price</td><td><strong>$29</strong></td><td style="color:var(--accent)"><strong>$49</strong></td><td><strong>$89</strong></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ADD-ONS -->
+  <section class="addons-section">
+    <div style="max-width:1280px;margin:0 auto;padding:0 2.5rem">
+      <p class="section-label">Enhance Your Plan</p>
+      <h2 class="section-title">Member <span class="accent">Add-Ons</span></h2>
+    </div>
+    <div class="addons-grid">
+      <div class="addon-card fade-up">
+        <div class="addon-icon">🥊</div>
+        <h3>Personal Training Pack</h3>
+        <p>4 one-on-one sessions with a certified personal trainer. Customized to your goals, schedule, and fitness level.</p>
+        <div class="addon-price">$149 <span>/ 4 sessions</span></div>
+        <button class="addon-add-btn" onclick="Cart.add({id:'pt-pack',name:'Personal Training Pack (4 Sessions)',price:149})">+ Add to Cart</button>
+      </div>
+      <div class="addon-card fade-up">
+        <div class="addon-icon">📱</div>
+        <h3>LES MILLS On Demand</h3>
+        <p>700+ world-class workouts on your phone, tablet, or TV. New workouts added every month. Train anywhere, anytime.</p>
+        <div class="addon-price">$15 <span>/ month</span></div>
+        <button class="addon-add-btn" onclick="Cart.add({id:'lmod',name:'LES MILLS On Demand',price:15})">+ Add to Cart</button>
+      </div>
+      <div class="addon-card fade-up">
+        <div class="addon-icon">📊</div>
+        <h3>Body Composition Analysis</h3>
+        <p>InBody scan measuring muscle mass, body fat percentage, water levels, and metabolic rate. Full report included.</p>
+        <div class="addon-price">$39 <span>/ session</span></div>
+        <button class="addon-add-btn" onclick="Cart.add({id:'body-scan',name:'Body Composition Analysis',price:39})">+ Add to Cart</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="faq-section">
+    <div class="faq-inner">
+      <p class="section-label">Questions</p>
+      <h2 class="section-title" style="font-size:2.4rem">FAQ</h2>
+      <div style="margin-top:2.5rem">
+        <div class="faq-item">
+          <button class="faq-q" onclick="toggleFaq(this)">Are there contracts? Can I cancel anytime? <span class="faq-icon">+</span></button>
+          <div class="faq-a">No long-term contracts required. You can cancel your membership at any time with 30 days written notice. We believe in earning your loyalty every month, not locking you in.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" onclick="toggleFaq(this)">Is there a free trial? <span class="faq-icon">+</span></button>
+          <div class="faq-a">Yes! We offer a complimentary guest pass so you can try the facility before committing. Premium and Elite members also get access to a 30-day free LES MILLS On Demand trial. Fill out the guest pass form on our website to get started.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" onclick="toggleFaq(this)">What group fitness classes are included? <span class="faq-icon">+</span></button>
+          <div class="faq-a">All live group fitness classes are included with every membership tier. This includes Cycling, BODYPUMP, BODYCOMBAT, Zumba, Yoga, Barre, HIIT, Pilates, and more. We run 150+ classes per week between live and virtual formats.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" onclick="toggleFaq(this)">What is LES MILLS On Demand? <span class="faq-icon">+</span></button>
+          <div class="faq-a">LES MILLS On Demand gives you access to 700+ world-class workout videos from BODYPUMP, BODYCOMBAT, BODYBALANCE, Yoga, Sprint, and more — streamed directly to your phone, tablet, or smart TV. Premium and Elite members get this included; Classic members can add it for $15/mo.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" onclick="toggleFaq(this)">How does the enrollment fee work? <span class="faq-icon">+</span></button>
+          <div class="faq-a">Classic and Premium memberships have a one-time $49 enrollment fee, which is waived during your first billing month. Elite membership includes a full enrollment fee waiver. The enrollment fee covers your key fob, welcome packet, and initial fitness assessment.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" onclick="toggleFaq(this)">Can I freeze my membership? <span class="faq-icon">+</span></button>
+          <div class="faq-a">Yes. Members can freeze their membership for up to 3 months per calendar year for a nominal $10/month freeze fee. Great for vacations, seasonal work travel, or recovery periods.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA BANNER -->
+  <section style="padding:5rem 0;background:var(--accent);text-align:center;position:relative;overflow:hidden">
+    <div style="position:absolute;inset:0;background:url('images/hero-bg.jpg') center/cover;opacity:0.08"></div>
+    <div style="position:relative;z-index:1;max-width:700px;margin:0 auto;padding:0 2.5rem">
+      <h2 style="font-family:var(--fh);font-size:clamp(2.5rem,5vw,4rem);font-weight:900;text-transform:uppercase;line-height:1;color:#fff">Not Sure Which Plan? <br>Try It Free.</h2>
+      <p style="color:rgba(255,255,255,0.85);margin:1.5rem 0 2.5rem;font-size:1.05rem">Come in for a complimentary guest pass. No commitment, no pressure — just great fitness.</p>
+      <a href="https://form.jotform.com/forumfitness/be-our-guest" target="_blank" style="display:inline-block;background:#fff;color:var(--accent);padding:1rem 2.5rem;border-radius:3px;font-size:0.9rem;font-weight:800;letter-spacing:0.1em;text-transform:uppercase">Get Your Free Guest Pass</a>
+    </div>
+  </section>
+
+</main>
+
+<!-- FOOTER -->
+<footer class="site-footer">
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <img src="images/logo.png" alt="Forum Fitness Club" onerror="this.outerHTML='<div style=\'font-family:var(--fh);font-size:1.4rem;font-weight:900;margin-bottom:1.2rem\'>FORUM<span style=\'color:var(--accent)\'>.</span>FITNESS</div>'">
+      <p>A true hybrid fitness experience in Bayonne, NJ. Live classes, virtual training, and on-demand workouts — fitness without boundaries.</p>
+      <div class="footer-contact">
+        <a href="tel:2013390050">201-339-0050</a>
+        <a href="https://maps.google.com/?q=21+West+25th+Street+Bayonne+NJ" target="_blank">21-29 West 25th Street, Bayonne, NJ</a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Explore</h4>
+      <a href="index.html">Home</a>
+      <a href="memberships.html">Memberships</a>
+      <a href="classes.html">Class Schedule</a>
+      <a href="index.html#amenities">Amenities</a>
+      <a href="index.html#contact">Location</a>
+    </div>
+    <div class="footer-col">
+      <h4>Get Started</h4>
+      <a href="https://form.jotform.com/forumfitness/be-our-guest" target="_blank">Free Guest Pass</a>
+      <a href="https://form.jotform.com/forumfitness/on-demand" target="_blank">30-Day Free Trial</a>
+      <a href="memberships.html">Join Now</a>
+      <a href="https://form.jotform.com/forumfitness/release" target="_blank">Member Release</a>
+    </div>
+    <div class="footer-col">
+      <h4>Hours</h4>
+      <a>Mon–Fri: 5:30 AM – 10 PM</a>
+      <a>Saturday: 7 AM – 7 PM</a>
+      <a>Sunday: 8 AM – 5 PM</a>
+      <h4 style="margin-top:1.5rem">Community</h4>
+      <a href="http://fb.com/forumfitness" target="_blank">Facebook</a>
+      <a href="https://form.jotform.com/forumfitness/private-facebook-group" target="_blank">Private Member Group</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>&copy; 2026 Forum Fitness Club &middot; Bayonne, NJ</p>
+    <div class="footer-socials">
+      <a href="http://fb.com/forumfitness" target="_blank">f</a>
+      <a href="#">in</a>
+      <a href="#">yt</a>
+    </div>
+  </div>
+</footer>
+
+<script src="app.js"></script>
+<script>
+function setBilling(type) {
+  const isAnnual = type === 'annual';
+  document.getElementById('toggle-monthly').classList.toggle('active', !isAnnual);
+  document.getElementById('toggle-annual').classList.toggle('active', isAnnual);
+
+  // Classic
+  document.getElementById('classic-price').innerHTML = isAnnual ? '<sup>$</sup>23<span class="per">/mo</span>' : '<sup>$</sup>29<span class="per">/mo</span>';
+  document.getElementById('classic-annual').style.display = isAnnual ? 'block' : 'none';
+  document.querySelector('[onclick*="addPlanToCart(\'classic"]').textContent = isAnnual ? 'Add to Cart — $278/yr' : 'Add to Cart — $29/mo';
+  document.querySelector('[onclick*="addPlanToCart(\'classic"]').setAttribute('onclick', isAnnual ? "addPlanToCart('classic-annual','Classic Membership (Annual)',278)" : "addPlanToCart('classic-monthly','Classic Membership',29)");
+
+  // Premium
+  document.getElementById('premium-price').innerHTML = isAnnual ? '<sup>$</sup>39<span class="per">/mo</span>' : '<sup>$</sup>49<span class="per">/mo</span>';
+  document.getElementById('premium-annual').style.display = isAnnual ? 'block' : 'none';
+
+  // Elite
+  document.getElementById('elite-price').innerHTML = isAnnual ? '<sup>$</sup>71<span class="per">/mo</span>' : '<sup>$</sup>89<span class="per">/mo</span>';
+  document.getElementById('elite-annual').style.display = isAnnual ? 'block' : 'none';
+}
+
+function addPlanToCart(id, name, price) {
+  Cart.add({ id, name, price });
+}
+
+function toggleFaq(btn) {
+  const item = btn.closest('.faq-item');
+  item.classList.toggle('open');
+}
+</script>
+</body>
+</html>

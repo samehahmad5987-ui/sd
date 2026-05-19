@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Your Cart | Forum Fitness Club</title>
+<link rel="stylesheet" href="style.css">
+<style>
+.page-hero {
+  background: var(--dark); border-bottom: 1px solid var(--border);
+  padding: 3rem 0 2.5rem;
+}
+.page-hero-inner { max-width:1280px;margin:0 auto;padding:0 2.5rem; }
+.page-hero-inner .breadcrumb-row {
+  font-size:0.75rem;color:var(--muted);margin-bottom:1rem;
+}
+.page-hero-inner .breadcrumb-row a { color:var(--muted);transition:color .2s; }
+.page-hero-inner .breadcrumb-row a:hover { color:var(--accent); }
+.page-hero-inner .breadcrumb-row span { margin:0 .4rem; }
+.page-hero h1 {
+  font-family:var(--fh);font-size:clamp(2.2rem,5vw,4rem);
+  font-weight:900;text-transform:uppercase;line-height:1;
+}
+.page-hero h1 span { color:var(--accent); }
+
+.cart-layout {
+  max-width:1280px;margin:0 auto;padding:3rem 2.5rem;
+  display:grid;grid-template-columns:1fr 380px;gap:3rem;align-items:start;
+}
+
+/* Cart items */
+.cart-items-header {
+  display:flex;justify-content:space-between;align-items:center;
+  margin-bottom:1.5rem;
+}
+.cart-items-header h2 {
+  font-family:var(--fh);font-size:1.3rem;font-weight:800;text-transform:uppercase;
+}
+.cart-clear-btn {
+  background:none;border:none;color:var(--muted);font-size:0.78rem;
+  font-weight:600;letter-spacing:0.08em;text-transform:uppercase;cursor:pointer;
+  transition:color .2s;
+}
+.cart-clear-btn:hover { color:var(--accent); }
+
+.cart-item {
+  background:var(--card);border:1px solid var(--border);border-radius:5px;
+  padding:1.5rem;margin-bottom:1rem;
+  display:grid;grid-template-columns:100px 1fr auto;gap:1.5rem;align-items:center;
+  transition:border-color .2s;
+}
+.cart-item:hover { border-color:rgba(255,255,255,0.18); }
+.cart-item-img {
+  width:100px;height:90px;object-fit:cover;border-radius:4px;
+  background:var(--steel);
+}
+.cart-item-img-placeholder {
+  width:100px;height:90px;border-radius:4px;background:var(--steel);
+  display:flex;align-items:center;justify-content:center;
+  font-family:var(--fh);font-size:1.4rem;font-weight:900;color:rgba(255,255,255,0.12);
+  text-transform:uppercase;
+}
+.cart-item-tag {
+  font-size:0.65rem;font-weight:700;letter-spacing:0.2em;text-transform:uppercase;
+  color:var(--accent);margin-bottom:3px;
+}
+.cart-item-name {
+  font-family:var(--fh);font-size:1.25rem;font-weight:800;text-transform:uppercase;
+  margin-bottom:4px;
+}
+.cart-item-desc { font-size:0.8rem;color:var(--muted);line-height:1.5; }
+.cart-item-qty {
+  display:flex;align-items:center;gap:0.5rem;margin-top:1rem;
+}
+.qty-btn {
+  width:30px;height:30px;background:var(--steel);border:1px solid var(--border);
+  color:var(--white);border-radius:3px;font-size:1.1rem;font-weight:700;
+  cursor:pointer;display:flex;align-items:center;justify-content:center;
+  transition:background .2s;
+}
+.qty-btn:hover { background:var(--accent);border-color:var(--accent); }
+.qty-val {
+  width:36px;text-align:center;font-size:0.95rem;font-weight:700;
+}
+.cart-item-price-col { text-align:right;min-width:90px; }
+.cart-item-price {
+  font-family:var(--fh);font-size:1.6rem;font-weight:900;color:var(--white);
+}
+.cart-item-per { font-size:0.72rem;color:var(--muted); }
+.cart-remove-btn {
+  display:block;margin-top:0.75rem;background:none;border:none;
+  color:var(--muted);font-size:0.72rem;font-weight:600;letter-spacing:0.08em;
+  text-transform:uppercase;cursor:pointer;transition:color .2s;text-align:right;
+}
+.cart-remove-btn:hover { color:#e53935; }
+
+/* Empty cart */
+.cart-empty {
+  text-align:center;padding:5rem 2rem;
+  background:var(--card);border:1px solid var(--border);border-radius:6px;
+}
+.cart-empty-icon {
+  font-size:3.5rem;margin-bottom:1.5rem;opacity:0.3;
+}
+.cart-empty h3 {
+  font-family:var(--fh);font-size:2rem;font-weight:900;text-transform:uppercase;
+  margin-bottom:0.5rem;
+}
+.cart-empty p { color:var(--muted);font-size:0.9rem;margin-bottom:2rem; }
+
+/* Promo */
+.promo-row {
+  margin-top:1.5rem;
+  display:flex;gap:0.75rem;
+}
+.promo-input {
+  flex:1;background:var(--steel);border:1px solid var(--border);
+  color:var(--white);padding:0.7rem 1rem;border-radius:3px;
+  font-family:var(--ff);font-size:0.9rem;
+  transition:border-color .2s;
+}
+.promo-input::placeholder { color:var(--muted); }
+.promo-input:focus { outline:none;border-color:var(--accent); }
+.promo-btn {
+  background:var(--steel);border:1px solid var(--border);color:var(--white);
+  padding:0.7rem 1.2rem;border-radius:3px;font-size:0.8rem;font-weight:700;
+  letter-spacing:0.1em;text-transform:uppercase;cursor:pointer;
+  transition:all .2s;white-space:nowrap;
+}
+.promo-btn:hover { border-color:var(--accent);color:var(--accent); }
+.promo-note { font-size:0.75rem;color:var(--muted);margin-top:0.5rem; }
+
+/* Order summary */
+.order-summary {
+  background:var(--card);border:1px solid var(--border);border-radius:5px;
+  padding:1.8rem;position:sticky;top:90px;
+}
+.order-summary h3 {
+  font-family:var(--fh);font-size:1.2rem;font-weight:800;text-transform:uppercase;
+  margin-bottom:1.5rem;padding-bottom:1rem;border-bottom:1px solid var(--border);
+}
+.summary-line {
+  display:flex;justify-content:space-between;align-items:center;
+  font-size:0.88rem;margin-bottom:0.75rem;
+}
+.summary-line .label { color:var(--muted); }
+.summary-line .value { font-weight:600; }
+.summary-line.total {
+  border-top:1px solid var(--border);margin-top:1rem;padding-top:1rem;
+  font-size:1rem;font-weight:700;
+}
+.summary-line.total .value {
+  font-family:var(--fh);font-size:1.6rem;font-weight:900;color:var(--white);
+}
+.summary-note {
+  font-size:0.75rem;color:var(--muted);margin-top:1rem;line-height:1.6;
+  padding:0.75rem;background:rgba(255,255,255,0.03);border-radius:3px;
+  border-left:2px solid var(--accent);
+}
+.checkout-btn {
+  width:100%;margin-top:1.5rem;padding:1.1rem;
+  background:var(--accent);color:#fff;border:none;border-radius:3px;
+  font-family:var(--fh);font-size:1.1rem;font-weight:800;text-transform:uppercase;
+  letter-spacing:0.08em;cursor:pointer;transition:background .2s,transform .15s;
+}
+.checkout-btn:hover { background:var(--accent-dark);transform:translateY(-1px); }
+.checkout-btn:disabled { background:var(--steel);cursor:not-allowed;transform:none; }
+.keep-shopping {
+  display:block;text-align:center;margin-top:1rem;
+  font-size:0.78rem;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;
+  color:var(--muted);transition:color .2s;
+}
+.keep-shopping:hover { color:var(--white); }
+
+.trust-badges {
+  display:flex;flex-direction:column;gap:0.6rem;margin-top:1.5rem;
+  padding-top:1.5rem;border-top:1px solid var(--border);
+}
+.trust-badge {
+  display:flex;align-items:center;gap:0.6rem;
+  font-size:0.78rem;color:rgba(255,255,255,0.6);
+}
+.trust-badge .t-icon { color:#4caf50;font-size:0.9rem;flex-shrink:0; }
+
+/* You may also like */
+.upsell-section {
+  max-width:1280px;margin:0 auto;padding:0 2.5rem 4rem;
+}
+.upsell-section h2 {
+  font-family:var(--fh);font-size:1.6rem;font-weight:900;text-transform:uppercase;
+  margin-bottom:1.5rem;
+}
+.upsell-grid {
+  display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem;
+}
+.upsell-card {
+  background:var(--card);border:1px solid var(--border);border-radius:5px;
+  overflow:hidden;transition:transform .25s,border-color .25s;cursor:pointer;
+}
+.upsell-card:hover { transform:translateY(-4px);border-color:rgba(255,255,255,0.2); }
+.upsell-card img { width:100%;height:140px;object-fit:cover; }
+.upsell-card-body { padding:1rem; }
+.upsell-card-name {
+  font-family:var(--fh);font-size:1.1rem;font-weight:800;text-transform:uppercase;
+}
+.upsell-card-price {
+  font-family:var(--fh);font-size:1.3rem;font-weight:900;color:var(--accent);
+  margin:0.4rem 0;
+}
+.upsell-card-per { font-size:0.72rem;color:var(--muted); }
+.upsell-add {
+  width:100%;margin-top:0.75rem;padding:0.7rem;
+  background:transparent;border:1.5px solid var(--border);color:var(--white);
+  border-radius:3px;font-family:var(--fh);font-size:0.85rem;font-weight:800;
+  text-transform:uppercase;letter-spacing:0.06em;cursor:pointer;
+  transition:all .2s;
+}
+.upsell-add:hover { background:var(--accent);border-color:var(--accent); }
+
+@media(max-width:860px) {
+  .cart-layout { grid-template-columns:1fr; }
+  .order-summary { position:static; }
+  .upsell-grid { grid-template-columns:1fr 1fr; }
+}
+@media(max-width:600px) {
+  .cart-item { grid-template-columns:80px 1fr;grid-template-rows:auto auto; }
+  .cart-item-img,.cart-item-img-placeholder { width:80px;height:75px; }
+  .cart-item-price-col { grid-column:1/-1;text-align:left;display:flex;align-items:center;justify-content:space-between; }
+  .upsell-grid { grid-template-columns:1fr; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+  <div class="navbar-inner">
+    <a href="index.html" class="nav-logo">
+      <img src="images/logo.png" alt="Forum Fitness Club" onerror="this.outerHTML='<span style=\'font-family:var(--fh);font-size:1.3rem;font-weight:900\'>FORUM<span style=\'color:var(--accent)\'>.</span>FITNESS</span>'">
+    </a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="memberships.html">Memberships</a></li>
+      <li><a href="classes.html">Classes</a></li>
+      <li><a href="index.html#amenities">Amenities</a></li>
+      <li><a href="index.html#contact">Contact</a></li>
+    </ul>
+    <div class="nav-right">
+      <a href="cart.html" class="cart-link active">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+        Cart <span class="cart-badge" id="cartBadgeNav" style="display:none">0</span>
+      </a>
+      <a href="https://form.jotform.com/forumfitness/be-our-guest" target="_blank" class="btn-nav-primary">Free Pass</a>
+    </div>
+    <button class="hamburger" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+<div class="mobile-nav">
+  <a href="index.html">Home</a>
+  <a href="memberships.html">Memberships</a>
+  <a href="classes.html">Classes</a>
+  <a href="index.html#amenities">Amenities</a>
+  <a href="index.html#contact">Contact</a>
+  <a href="https://form.jotform.com/forumfitness/be-our-guest" target="_blank" class="btn-nav-primary">Free Guest Pass</a>
+</div>
+
+<main class="page-wrap">
+
+  <!-- PAGE HERO -->
+  <div class="page-hero">
+    <div class="page-hero-inner">
+      <div class="breadcrumb-row">
+        <a href="index.html">Home</a><span>›</span> Your Cart
+      </div>
+      <h1>Your <span>Cart</span></h1>
+    </div>
+  </div>
+
+  <!-- CART LAYOUT -->
+  <div class="cart-layout" id="cartLayout">
+
+    <!-- LEFT: Items -->
+    <div>
+      <div class="cart-items-header">
+        <h2>Items (<span id="cartCount">0</span>)</h2>
+        <button class="cart-clear-btn" onclick="clearCart()">Clear All</button>
+      </div>
+
+      <div id="cartItemsContainer">
+        <!-- Populated by JS -->
+      </div>
+
+      <!-- Promo Code -->
+      <div style="background:var(--card);border:1px solid var(--border);border-radius:5px;padding:1.5rem;margin-top:1.5rem" id="promoBox" style="display:none">
+        <div style="font-size:0.8rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;margin-bottom:0.75rem">Promo Code</div>
+        <div class="promo-row">
+          <input type="text" class="promo-input" id="promoInput" placeholder="Enter promo code...">
+          <button class="promo-btn" onclick="applyPromo()">Apply</button>
+        </div>
+        <div class="promo-note">Try: WELCOME30 for 30% off first month</div>
+      </div>
+    </div>
+
+    <!-- RIGHT: Summary -->
+    <div>
+      <div class="order-summary" id="orderSummary">
+        <h3>Order Summary</h3>
+        <div class="summary-line">
+          <span class="label">Subtotal</span>
+          <span class="value" id="summarySubtotal">$0.00</span>
+        </div>
+        <div class="summary-line" id="discountRow" style="display:none">
+          <span class="label">Promo Discount</span>
+          <span class="value" style="color:#4caf50" id="discountAmt">-$0.00</span>
+        </div>
+        <div class="summary-line">
+          <span class="label">Enrollment Fee</span>
+          <span class="value" id="enrollFee">$0.00</span>
+        </div>
+        <div class="summary-line">
+          <span class="label">First Month</span>
+          <span class="value" id="firstMonth">$0.00</span>
+        </div>
+        <div class="summary-line total">
+          <span class="label">Due Today</span>
+          <span class="value" id="summaryTotal">$0.00</span>
+        </div>
+        <div class="summary-note">
+          Memberships auto-renew monthly. Cancel anytime with 30 days notice. 100% money-back guarantee within 30 days.
+        </div>
+        <button class="checkout-btn" id="checkoutBtn" onclick="window.location.href='checkout.html'">
+          Proceed to Checkout
+        </button>
+        <a href="memberships.html" class="keep-shopping">Continue Shopping</a>
+        <div class="trust-badges">
+          <div class="trust-badge"><span class="t-icon">✓</span> 100% Money-Back Guarantee</div>
+          <div class="trust-badge"><span class="t-icon">✓</span> No Long-Term Commitment</div>
+          <div class="trust-badge"><span class="t-icon">✓</span> Secure Checkout</div>
+          <div class="trust-badge"><span class="t-icon">✓</span> Cancel Anytime</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- YOU MAY ALSO LIKE -->
+  <div class="upsell-section" id="upsellSection">
+    <h2>You May Also <span style="color:var(--accent)">Like</span></h2>
+    <div class="upsell-grid">
+      <div class="upsell-card" onclick="window.location.href='package-detail.html?plan=personal-training'">
+        <img src="images/personal-train.jpg" alt="Personal Training" onerror="this.style.display='none'">
+        <div class="upsell-card-body">
+          <div class="upsell-card-name">Personal Training Add-On</div>
+          <div class="upsell-card-price">$50<span class="upsell-card-per">/session</span></div>
+          <div style="font-size:0.78rem;color:var(--muted);margin-bottom:0.5rem">1-on-1 with a certified trainer</div>
+          <button class="upsell-add" onclick="event.stopPropagation();Cart.add({id:'pt-addon',name:'Personal Training Session',price:50,tag:'Add-On'});renderCart()">
+            + Add to Cart
+          </button>
+        </div>
+      </div>
+      <div class="upsell-card" onclick="window.location.href='package-detail.html?plan=on-demand'">
+        <img src="images/ondemand.jpg" alt="On Demand" onerror="this.style.display='none'">
+        <div class="upsell-card-body">
+          <div class="upsell-card-name">LES MILLS On Demand</div>
+          <div class="upsell-card-price">$20<span class="upsell-card-per">/month</span></div>
+          <div style="font-size:0.78rem;color:var(--muted);margin-bottom:0.5rem">500+ workouts, anytime, anywhere</div>
+          <button class="upsell-add" onclick="event.stopPropagation();Cart.add({id:'lmod',name:'LES MILLS On Demand',price:20,tag:'Digital'});renderCart()">
+            + Add to Cart
+          </button>
+        </div>
+      </div>
+      <div class="upsell-card" onclick="window.location.href='package-detail.html?plan=nutrition'">
+        <img src="images/nutrition.jpg" alt="Nutrition" onerror="this.style.display='none'">
+        <div class="upsell-card-body">
+          <div class="upsell-card-name">Nutrition Consultation</div>
+          <div class="upsell-card-price">$75<span class="upsell-card-per">/session</span></div>
+          <div style="font-size:0.78rem;color:var(--muted);margin-bottom:0.5rem">Metabolism eval + custom meal plan</div>
+          <button class="upsell-add" onclick="event.stopPropagation();Cart.add({id:'nutrition',name:'Nutrition Consultation',price:75,tag:'Add-On'});renderCart()">
+            + Add to Cart
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</main>
+
+<!-- FOOTER -->
+<footer class="site-footer">
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <img src="images/logo.png" alt="Forum Fitness Club" onerror="this.outerHTML='<div style=\'font-family:var(--fh);font-size:1.4rem;font-weight:900;margin-bottom:1.2rem\'>FORUM<span style=\'color:var(--accent)\'>.</span>FITNESS</div>'">
+      <p>A true hybrid fitness experience in Bayonne, NJ. Since 1982.</p>
+      <div class="footer-contact">
+        <a href="tel:2013390050">201-339-0050</a>
+        <a href="https://maps.google.com/?q=21+West+25th+Street+Bayonne+NJ" target="_blank">21-29 West 25th Street, Bayonne, NJ</a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Explore</h4>
+      <a href="index.html">Home</a>
+      <a href="memberships.html">Memberships</a>
+      <a href="classes.html">Class Schedule</a>
+      <a href="index.html#amenities">Amenities</a>
+    </div>
+    <div class="footer-col">
+      <h4>Get Started</h4>
+      <a href="https://form.jotform.com/forumfitness/be-our-guest" target="_blank">Free Guest Pass</a>
+      <a href="cart.html">My Cart</a>
+      <a href="checkout.html">Checkout</a>
+    </div>
+    <div class="footer-col">
+      <h4>Hours</h4>
+      <a>Mon–Fri: 5:30 AM – 10 PM</a>
+      <a>Saturday: 7 AM – 7 PM</a>
+      <a>Sunday: 8 AM – 5 PM</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>&copy; 2026 Forum Fitness Club · Bayonne, NJ</p>
+    <div class="footer-socials">
+      <a href="http://fb.com/forumfitness" target="_blank">f</a>
+      <a href="#">in</a>
+      <a href="#">yt</a>
+    </div>
+  </div>
+</footer>
+
+<script src="app.js"></script>
+<script>
+const PLAN_IMAGES = {
+  'classic':   'images/virtual-studio.jpg',
+  'premium':   'images/plan-premium.jpg',
+  'elite':     'images/group-fitness.jpg',
+};
+
+let promoApplied = false;
+let promoDiscount = 0;
+
+function getImg(item) {
+  if (item.img) return `<img src="${item.img}" alt="${item.name}" class="cart-item-img" onerror="this.outerHTML='<div class=cart-item-img-placeholder>${item.name.charAt(0)}</div>'">`;
+  const key = (item.id||'').toLowerCase();
+  const src = PLAN_IMAGES[key] || '';
+  if (src) return `<img src="${src}" alt="${item.name}" class="cart-item-img">`;
+  return `<div class="cart-item-img-placeholder">${item.name.charAt(0)}</div>`;
+}
+
+function renderCart() {
+  const items = Cart.get();
+  const container = document.getElementById('cartItemsContainer');
+  const count = Cart.count();
+  document.getElementById('cartCount').textContent = count;
+
+  const promoBox = document.getElementById('promoBox');
+  if (promoBox) promoBox.style.display = items.length > 0 ? 'block' : 'none';
+
+  if (items.length === 0) {
+    container.innerHTML = `
+      <div class="cart-empty">
+        <div class="cart-empty-icon">🛒</div>
+        <h3>Your Cart is Empty</h3>
+        <p>Looks like you haven't added any memberships yet.</p>
+        <a href="memberships.html" class="btn-primary">Browse Memberships</a>
+      </div>`;
+    document.getElementById('checkoutBtn').disabled = true;
+    updateSummary(items);
+    return;
+  }
+
+  document.getElementById('checkoutBtn').disabled = false;
+
+  container.innerHTML = items.map(item => `
+    <div class="cart-item fade-up visible">
+      ${getImg(item)}
+      <div>
+        <div class="cart-item-tag">${item.tag || 'Membership'}</div>
+        <div class="cart-item-name">${item.name}</div>
+        <div class="cart-item-desc">${item.desc || 'Full gym access · Group fitness classes included'}</div>
+        <div class="cart-item-qty">
+          <button class="qty-btn" onclick="changeQty('${item.id}', -1)">−</button>
+          <span class="qty-val">${item.qty}</span>
+          <button class="qty-btn" onclick="changeQty('${item.id}', 1)">+</button>
+        </div>
+      </div>
+      <div class="cart-item-price-col">
+        <div class="cart-item-price">$${(item.price * item.qty).toFixed(0)}</div>
+        <div class="cart-item-per">${item.qty > 1 ? `${item.qty} × $${item.price}` : ''}/mo</div>
+        <button class="cart-remove-btn" onclick="removeItem('${item.id}')">Remove</button>
+      </div>
+    </div>
+  `).join('');
+
+  updateSummary(items);
+}
+
+function updateSummary(items) {
+  const sub = Cart.total();
+  const enrollFee = items.length > 0 ? 49 : 0;
+  const discount = promoApplied ? Math.round(sub * promoDiscount) : 0;
+  const due = sub + enrollFee - discount;
+
+  document.getElementById('summarySubtotal').textContent = `$${sub.toFixed(2)}`;
+  document.getElementById('enrollFee').textContent = enrollFee > 0 ? `$${enrollFee}.00` : '$0.00';
+  document.getElementById('firstMonth').textContent = `$${sub.toFixed(2)}`;
+  document.getElementById('summaryTotal').textContent = `$${due.toFixed(2)}`;
+
+  if (promoApplied && discount > 0) {
+    document.getElementById('discountRow').style.display = 'flex';
+    document.getElementById('discountAmt').textContent = `-$${discount.toFixed(2)}`;
+  } else {
+    document.getElementById('discountRow').style.display = 'none';
+  }
+}
+
+function changeQty(id, delta) {
+  const items = Cart.get();
+  const item = items.find(i => i.id === id);
+  if (item) {
+    Cart.updateQty(id, item.qty + delta);
+    renderCart();
+  }
+}
+
+function removeItem(id) {
+  Cart.remove(id);
+  renderCart();
+}
+
+function clearCart() {
+  if (confirm('Remove all items from your cart?')) {
+    Cart.clear();
+    renderCart();
+  }
+}
+
+function applyPromo() {
+  const code = document.getElementById('promoInput').value.trim().toUpperCase();
+  if (code === 'WELCOME30') {
+    promoApplied = true; promoDiscount = 0.30;
+    showToast('Promo applied! 30% off your first month.');
+    renderCart();
+  } else if (code === 'FORUM10') {
+    promoApplied = true; promoDiscount = 0.10;
+    showToast('Promo applied! 10% discount.');
+    renderCart();
+  } else {
+    showToast('Invalid promo code. Try WELCOME30');
+  }
+}
+
+document.addEventListener('DOMContentLoaded', renderCart);
+</script>
+</body>
+</html>
